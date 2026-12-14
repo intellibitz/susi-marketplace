@@ -10,7 +10,7 @@
   "domain": "Independent Work",
   "publisher_handle": "intellibitz",
   "license": "Apache-2.0",
-  "price": "$0 · Free (Apache-2.0)",
+  "price": "$0 Â· Free (Apache-2.0)",
   "published_unix": 1797254400,
   "manifest": {
     "schema": "susi.user-dsl/v1",
@@ -26,9 +26,7 @@
       "budget-ledger"
     ],
     "role": "Solo Freelancer Ops Brain",
-    "brain_role": "Solo Freelancer Ops Brain",
     "meta_template": "Calculate effective hourly realization from logged hours and project fees, flag scope creep early, and draft concise follow-up reminders requiring approval before sending.",
-    "brain_meta_template": "Calculate effective hourly realization from logged hours and project fees, flag scope creep early, and draft concise follow-up reminders requiring approval before sending.",
     "domain_triggers": [
       "freelance",
       "billable hours",

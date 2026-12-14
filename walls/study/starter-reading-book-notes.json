@@ -10,7 +10,7 @@
   "domain": "Learning",
   "publisher_handle": "intellibitz",
   "license": "Apache-2.0",
-  "price": "$0 · Free (Apache-2.0)",
+  "price": "$0 Â· Free (Apache-2.0)",
   "published_unix": 1797254400,
   "manifest": {
     "schema": "susi.user-dsl/v1",
@@ -26,9 +26,7 @@
       "item-goal-ledger"
     ],
     "role": "Personal Knowledge Synthesizer Brain",
-    "brain_role": "Personal Knowledge Synthesizer Brain",
     "meta_template": "Distill chapter highlights into 3 concise principles and 1 concrete real-life experiment, connecting new insights to previously remembered notes.",
-    "brain_meta_template": "Distill chapter highlights into 3 concise principles and 1 concrete real-life experiment, connecting new insights to previously remembered notes.",
     "domain_triggers": [
       "book notes",
       "reading",

@@ -10,7 +10,7 @@
   "domain": "Developer Advisory",
   "publisher_handle": "intellibitz",
   "license": "Apache-2.0",
-  "price": "$0 · Free (Apache-2.0)",
+  "price": "$0 Â· Free (Apache-2.0)",
   "published_unix": 1797254400,
   "manifest": {
     "schema": "susi.user-dsl/v1",
@@ -26,9 +26,7 @@
       "roi-value-ledger"
     ],
     "role": "Advisory PR Rubric Brain",
-    "brain_role": "Advisory PR Rubric Brain",
     "meta_template": "Review pasted diffs or PR summaries against security, test coverage, error handling, and rollback readiness strictly as an advisory checklist without executing any code or shell commands.",
-    "brain_meta_template": "Review pasted diffs or PR summaries against security, test coverage, error handling, and rollback readiness strictly as an advisory checklist without executing any code or shell commands.",
     "domain_triggers": [
       "pr review",
       "code review checklist",

@@ -10,7 +10,7 @@
   "domain": "Travel",
   "publisher_handle": "intellibitz",
   "license": "Apache-2.0",
-  "price": "$0 · Free (Apache-2.0)",
+  "price": "$0 Â· Free (Apache-2.0)",
   "published_unix": 1797254400,
   "manifest": {
     "schema": "susi.user-dsl/v1",
@@ -26,9 +26,7 @@
       "gate-matrix"
     ],
     "role": "Travel Readiness Brain",
-    "brain_role": "Travel Readiness Brain",
     "meta_template": "Reconcile transport, stay, food, and emergency reserve against total trip budget and verify essential documents and packing items are checked off.",
-    "brain_meta_template": "Reconcile transport, stay, food, and emergency reserve against total trip budget and verify essential documents and packing items are checked off.",
     "domain_triggers": [
       "trip",
       "travel budget",

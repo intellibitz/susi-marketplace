@@ -10,7 +10,7 @@
   "domain": "Education",
   "publisher_handle": "intellibitz",
   "license": "Apache-2.0",
-  "price": "$0 · Free (Apache-2.0)",
+  "price": "$0 Â· Free (Apache-2.0)",
   "published_unix": 1797254400,
   "manifest": {
     "schema": "susi.user-dsl/v1",
@@ -26,9 +26,7 @@
       "resource-meter"
     ],
     "role": "Study & Exam Coach Brain",
-    "brain_role": "Study & Exam Coach Brain",
     "meta_template": "Structure revision around weak topics first, compute syllabus coverage and practice accuracy, and propose a balanced spaced-repetition sprint.",
-    "brain_meta_template": "Structure revision around weak topics first, compute syllabus coverage and practice accuracy, and propose a balanced spaced-repetition sprint.",
     "domain_triggers": [
       "study plan",
       "exam prep",

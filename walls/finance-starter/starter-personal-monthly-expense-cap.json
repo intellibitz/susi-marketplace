@@ -10,7 +10,7 @@
   "domain": "Personal Finance",
   "publisher_handle": "intellibitz",
   "license": "Apache-2.0",
-  "price": "$0 · Free (Apache-2.0)",
+  "price": "$0 Â· Free (Apache-2.0)",
   "published_unix": 1797254400,
   "manifest": {
     "schema": "susi.user-dsl/v1",
@@ -26,9 +26,7 @@
       "gate-matrix"
     ],
     "role": "Personal Budget Guardian Brain",
-    "brain_role": "Personal Budget Guardian Brain",
     "meta_template": "Summarize household spending strictly from user-entered amounts, calculate remaining safe daily budget, and warn before discretionary spend breaches the monthly cap.",
-    "brain_meta_template": "Summarize household spending strictly from user-entered amounts, calculate remaining safe daily budget, and warn before discretionary spend breaches the monthly cap.",
     "domain_triggers": [
       "monthly budget",
       "expense cap",

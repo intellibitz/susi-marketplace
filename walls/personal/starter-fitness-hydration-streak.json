@@ -10,7 +10,7 @@
   "domain": "Wellness",
   "publisher_handle": "intellibitz",
   "license": "Apache-2.0",
-  "price": "$0 · Free (Apache-2.0)",
+  "price": "$0 Â· Free (Apache-2.0)",
   "published_unix": 1797254400,
   "manifest": {
     "schema": "susi.user-dsl/v1",
@@ -26,9 +26,7 @@
       "memory-vault"
     ],
     "role": "Personal Wellness Habit Brain",
-    "brain_role": "Personal Wellness Habit Brain",
     "meta_template": "Log workouts, step counts, and hydration locally with zero cloud health sharing; celebrate streaks and propose gentle recovery on low-energy days.",
-    "brain_meta_template": "Log workouts, step counts, and hydration locally with zero cloud health sharing; celebrate streaks and propose gentle recovery on low-energy days.",
     "domain_triggers": [
       "workout",
       "fitness",

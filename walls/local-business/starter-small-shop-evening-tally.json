@@ -10,7 +10,7 @@
   "domain": "Small Business Starter",
   "publisher_handle": "intellibitz",
   "license": "Apache-2.0",
-  "price": "$0 · Free (Apache-2.0)",
+  "price": "$0 Â· Free (Apache-2.0)",
   "published_unix": 1797254400,
   "manifest": {
     "schema": "susi.user-dsl/v1",
@@ -26,9 +26,7 @@
       "item-goal-ledger"
     ],
     "role": "Daily Shop Cash Tally Brain",
-    "brain_role": "Daily Shop Cash Tally Brain",
     "meta_template": "Reconcile opening cash float plus cash and UPI sales minus expenses against actual closing drawer count, flagging any non-zero variance for owner sign-off.",
-    "brain_meta_template": "Reconcile opening cash float plus cash and UPI sales minus expenses against actual closing drawer count, flagging any non-zero variance for owner sign-off.",
     "domain_triggers": [
       "cash tally",
       "shop close",
