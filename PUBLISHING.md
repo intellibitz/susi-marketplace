@@ -9,7 +9,7 @@ Anyone can build a declarative **Susi DSL Wall** (`susi.user-dsl/v1`, `$0`, `Apa
 4. Your Wall passes the automated **5-layer security scanner** immediately and enters the review queue. Once approved to **Live**, it appears across every Susi Buddy app and syncs one-way into this public registry.
 
 ## Option 2 — Submit via GitHub Issue Form
-Prefer authoring JSON locally? Validate your file with `node scripts/validate-marketplace.mjs --self-test` and submit it through our **[Submit a Free Wall](https://github.com/intellibitz/susi-marketplace/issues/new?template=submit_free_wall.yml)** issue form.
+Prefer authoring JSON locally? Validate your file with `node scripts/validate-marketplace.mjs path/to/your-wall.json` and submit it through our **[Submit a Free Wall](https://github.com/intellibitz/susi-marketplace/issues/new?template=submit_free_wall.yml)** issue form.
 
 *(Note: This public repository is mirrored strictly one-way from Cloudflare Artifacts through IntelliBitz's public firewall. Direct Pull Requests are not merged onto `main`.)*
 

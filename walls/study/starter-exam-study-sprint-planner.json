@@ -10,7 +10,7 @@
   "domain": "Education",
   "publisher_handle": "intellibitz",
   "license": "Apache-2.0",
-  "price": "$0 Â· Free (Apache-2.0)",
+  "price": "$0 · Free (Apache-2.0)",
   "published_unix": 1797254400,
   "manifest": {
     "schema": "susi.user-dsl/v1",

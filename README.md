@@ -2,7 +2,7 @@
 
 # Susi Marketplace — Open Free-Wall Registry (`Apache-2.0`)
 
-**One unified store for every Susi Wall — Free Starter & Community Walls (`$0`) alongside Official Paid Licensed Walls.**
+**One unified store for every Susi Buddy Wall — Free Starter & Community Walls (`$0`) alongside Official Paid Licensed Walls.**
 
 [![Open Live Marketplace](https://img.shields.io/badge/Browse-Susi%20Marketplace%20(%240)-e4572e?style=for-the-badge)](https://susi.thevar.cc/marketplace)
 [![Download Susi Buddy Free](https://img.shields.io/badge/App-Susi%20Buddy%20Free%20(6%20OS)-0f766e?style=for-the-badge)](https://github.com/intellibitz/susi-buddy)
@@ -50,7 +50,7 @@ Every user starts with **one single free app per OS** — [**Susi Buddy Free (`$
 
 1. **Create & Test Locally (`$0`):** Open **Susi Buddy** (or **[susi.thevar.cc/marketplace](https://susi.thevar.cc/marketplace)**) → **Settings → Marketplace → Your Custom Bricks & Walls**, synthesize or import your `susi.user-dsl/v1` Wall, and click **Run DSL Check (`$0` Local)**.
 2. **Submit In-App:** Sign in to your free Susi Account, click **Publish Free to Marketplace**, claim your unique non-PII `@handle`, and accept `Apache-2.0`.
-3. **5-Layer Scan & Live Listing:** Clean walls pass automated security checks immediately and enter the **CEO Admin Wall** review queue. Once approved **Live**, every Susi Buddy user across all 6 OSes can install your Wall in 1 click, and it mirrors automatically into this public directory.
+3. **5-Layer Scan & Live Listing:** Clean walls pass automated security checks immediately and enter the **IntelliBitz Marketplace Review** queue. Once approved **Live**, every Susi Buddy user across all 6 OSes can install your Wall in 1 click, and it mirrors automatically into this public directory.
 
 See [PUBLISHING.md](./PUBLISHING.md) and [SECURITY.md](./SECURITY.md) for the full specification and zero-trust rules.
 
