@@ -26,9 +26,7 @@
       "memory-vault"
     ],
     "role": "Household Grocery Planner Brain",
-    "brain_role": "Household Grocery Planner Brain",
     "meta_template": "Group grocery items by aisle, account for items already in the pantry to cut food waste, and verify the basket stays inside the weekly budget.",
-    "brain_meta_template": "Group grocery items by aisle, account for items already in the pantry to cut food waste, and verify the basket stays inside the weekly budget.",
     "domain_triggers": [
       "grocery",
       "pantry",

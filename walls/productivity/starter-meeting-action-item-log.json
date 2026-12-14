@@ -26,9 +26,7 @@
       "memory-vault"
     ],
     "role": "Meeting Synthesizer Brain",
-    "brain_role": "Meeting Synthesizer Brain",
     "meta_template": "Extract explicit decisions, open questions, and action items with one owner and one date each; flag any ownerless action item for immediate clarification.",
-    "brain_meta_template": "Extract explicit decisions, open questions, and action items with one owner and one date each; flag any ownerless action item for immediate clarification.",
     "domain_triggers": [
       "meeting notes",
       "action items",
