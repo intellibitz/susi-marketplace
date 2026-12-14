@@ -1,0 +1,76 @@
+{
+  "schema": "susi.marketplace-wall/v1",
+  "id": "starter-local-ollama-pr-checklist",
+  "slug": "local-ollama-pr-checklist",
+  "version": "1.0.0",
+  "tier": "official_free",
+  "category": "developer-byok",
+  "title": "Local Ollama Developer PR Checklist",
+  "summary": "Advisory-only (allow_code_execution: false) pull-request review rubric for local Ollama or BYOK models.",
+  "domain": "Developer Advisory",
+  "publisher_handle": "intellibitz",
+  "license": "Apache-2.0",
+  "price": "$0 · Free (Apache-2.0)",
+  "published_unix": 1797254400,
+  "manifest": {
+    "schema": "susi.user-dsl/v1",
+    "id": "starter-local-ollama-pr-checklist",
+    "kind": "wall",
+    "title": "Local Ollama Developer PR Checklist",
+    "summary": "Advisory-only (allow_code_execution: false) pull-request review rubric for local Ollama or BYOK models.",
+    "domain": "Developer Advisory",
+    "allow_code_execution": false,
+    "reusable_bricks": [
+      "gate-matrix",
+      "risk-shield",
+      "roi-value-ledger"
+    ],
+    "role": "Advisory PR Rubric Brain",
+    "brain_role": "Advisory PR Rubric Brain",
+    "meta_template": "Review pasted diffs or PR summaries against security, test coverage, error handling, and rollback readiness strictly as an advisory checklist without executing any code or shell commands.",
+    "brain_meta_template": "Review pasted diffs or PR summaries against security, test coverage, error handling, and rollback readiness strictly as an advisory checklist without executing any code or shell commands.",
+    "domain_triggers": [
+      "pr review",
+      "code review checklist",
+      "pull request",
+      "ollama review"
+    ],
+    "verification_rules": [
+      "Zero high-severity blockers and all checklist gates verified before merge."
+    ],
+    "verification_rule": "Zero high-severity blockers and all checklist gates verified before merge.",
+    "requires_approval": true,
+    "default_approval_mode": "approval_gated",
+    "sample_inputs": {
+      "checks_passed": 8,
+      "checks_total": 8,
+      "critical_findings": 0
+    },
+    "formulas": [
+      {
+        "id": "checklist_pct",
+        "label": "Checklist Pass %",
+        "expr": "round2((checks_passed / max(checks_total, 1)) * 100)"
+      }
+    ],
+    "rules": [
+      {
+        "id": "zero_critical",
+        "label": "Critical Findings = 0",
+        "metric": "critical_findings",
+        "op": "eq",
+        "threshold": 0,
+        "severity": "fail"
+      },
+      {
+        "id": "checklist_complete",
+        "label": "Checklist >= 100%",
+        "metric": "checklist_pct",
+        "op": "gte",
+        "threshold": 100,
+        "severity": "fail"
+      }
+    ],
+    "child_walls": []
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "susi.marketplace-wall/v1",
+  "id": "starter-exam-study-sprint-planner",
+  "slug": "exam-study-sprint-planner",
+  "version": "1.0.0",
+  "tier": "official_free",
+  "category": "study",
+  "title": "Exam & Study Sprint Planner",
+  "summary": "Organizes syllabus chapters, active recall sessions, and mock-test readiness before exam day.",
+  "domain": "Education",
+  "publisher_handle": "intellibitz",
+  "license": "Apache-2.0",
+  "price": "$0 · Free (Apache-2.0)",
+  "published_unix": 1797254400,
+  "manifest": {
+    "schema": "susi.user-dsl/v1",
+    "id": "starter-exam-study-sprint-planner",
+    "kind": "wall",
+    "title": "Exam & Study Sprint Planner",
+    "summary": "Organizes syllabus chapters, active recall sessions, and mock-test readiness before exam day.",
+    "domain": "Education",
+    "allow_code_execution": false,
+    "reusable_bricks": [
+      "item-goal-ledger",
+      "memory-vault",
+      "resource-meter"
+    ],
+    "role": "Study & Exam Coach Brain",
+    "brain_role": "Study & Exam Coach Brain",
+    "meta_template": "Structure revision around weak topics first, compute syllabus coverage and practice accuracy, and propose a balanced spaced-repetition sprint.",
+    "brain_meta_template": "Structure revision around weak topics first, compute syllabus coverage and practice accuracy, and propose a balanced spaced-repetition sprint.",
+    "domain_triggers": [
+      "study plan",
+      "exam prep",
+      "revision",
+      "syllabus",
+      "mock test"
+    ],
+    "verification_rules": [
+      "Syllabus coverage >= 80% and practice score >= 75% before exam week."
+    ],
+    "verification_rule": "Syllabus coverage >= 80% and practice score >= 75% before exam week.",
+    "requires_approval": false,
+    "default_approval_mode": "auto_verified",
+    "sample_inputs": {
+      "chapters_done": 14,
+      "chapters_total": 16,
+      "mock_correct": 41,
+      "mock_total": 50
+    },
+    "formulas": [
+      {
+        "id": "syllabus_pct",
+        "label": "Syllabus Covered %",
+        "expr": "round2((chapters_done / max(chapters_total, 1)) * 100)"
+      },
+      {
+        "id": "mock_accuracy_pct",
+        "label": "Mock Test Accuracy %",
+        "expr": "round2((mock_correct / max(mock_total, 1)) * 100)"
+      }
+    ],
+    "rules": [
+      {
+        "id": "coverage_gate",
+        "label": "Syllabus >= 80%",
+        "metric": "syllabus_pct",
+        "op": "gte",
+        "threshold": 80,
+        "severity": "fail"
+      },
+      {
+        "id": "accuracy_gate",
+        "label": "Mock Accuracy >= 75%",
+        "metric": "mock_accuracy_pct",
+        "op": "gte",
+        "threshold": 75,
+        "severity": "fail"
+      }
+    ],
+    "child_walls": []
+  }
+}

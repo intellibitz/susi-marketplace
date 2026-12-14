@@ -1,0 +1,74 @@
+{
+  "schema": "susi.marketplace-wall/v1",
+  "id": "starter-freelance-time-followup",
+  "slug": "freelance-time-followup",
+  "version": "1.0.0",
+  "tier": "official_free",
+  "category": "productivity",
+  "title": "Freelance Time & Follow-Up Tracker",
+  "summary": "Tracks billable hours, effective hourly rate, and polite client follow-ups for solo freelancers.",
+  "domain": "Independent Work",
+  "publisher_handle": "intellibitz",
+  "license": "Apache-2.0",
+  "price": "$0 · Free (Apache-2.0)",
+  "published_unix": 1797254400,
+  "manifest": {
+    "schema": "susi.user-dsl/v1",
+    "id": "starter-freelance-time-followup",
+    "kind": "wall",
+    "title": "Freelance Time & Follow-Up Tracker",
+    "summary": "Tracks billable hours, effective hourly rate, and polite client follow-ups for solo freelancers.",
+    "domain": "Independent Work",
+    "allow_code_execution": false,
+    "reusable_bricks": [
+      "item-goal-ledger",
+      "roi-value-ledger",
+      "budget-ledger"
+    ],
+    "role": "Solo Freelancer Ops Brain",
+    "brain_role": "Solo Freelancer Ops Brain",
+    "meta_template": "Calculate effective hourly realization from logged hours and project fees, flag scope creep early, and draft concise follow-up reminders requiring approval before sending.",
+    "brain_meta_template": "Calculate effective hourly realization from logged hours and project fees, flag scope creep early, and draft concise follow-up reminders requiring approval before sending.",
+    "domain_triggers": [
+      "freelance",
+      "billable hours",
+      "client followup",
+      "hourly rate",
+      "scope creep"
+    ],
+    "verification_rules": [
+      "Effective hourly realization meets target floor and every client message requires approval."
+    ],
+    "verification_rule": "Effective hourly realization meets target floor and every client message requires approval.",
+    "requires_approval": true,
+    "default_approval_mode": "approval_gated",
+    "sample_inputs": {
+      "project_fee": 45000,
+      "hours_logged": 28,
+      "target_hourly": 1200
+    },
+    "formulas": [
+      {
+        "id": "effective_hourly",
+        "label": "Effective Hourly Rate",
+        "expr": "round2(project_fee / max(hours_logged, 1))"
+      },
+      {
+        "id": "rate_ratio_pct",
+        "label": "Rate vs Target %",
+        "expr": "round2(((project_fee / max(hours_logged, 1)) / max(target_hourly, 1)) * 100)"
+      }
+    ],
+    "rules": [
+      {
+        "id": "hourly_floor",
+        "label": "Realization >= 100% Target",
+        "metric": "rate_ratio_pct",
+        "op": "gte",
+        "threshold": 100,
+        "severity": "fail"
+      }
+    ],
+    "child_walls": []
+  }
+}

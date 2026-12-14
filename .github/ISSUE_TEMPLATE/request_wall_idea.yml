@@ -1,0 +1,17 @@
+name: Request a New Wall Idea
+description: Suggest a free starter Wall or official Marketplace Wall capability
+labels: ["wall-idea"]
+body:
+  - type: input
+    id: domain
+    attributes:
+      label: Goal or Domain
+      placeholder: "e.g. Clinic Appointment Follow-Up, Home Solar ROI Tracker"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What goal should this Wall verify and solve?
+    validations:
+      required: true

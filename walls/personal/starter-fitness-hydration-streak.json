@@ -1,0 +1,79 @@
+{
+  "schema": "susi.marketplace-wall/v1",
+  "id": "starter-fitness-hydration-streak",
+  "slug": "fitness-hydration-streak",
+  "version": "1.0.0",
+  "tier": "official_free",
+  "category": "personal",
+  "title": "Fitness & Hydration Streak Ledger",
+  "summary": "Tracks weekly workout consistency, daily steps, and hydration habits purely on your device.",
+  "domain": "Wellness",
+  "publisher_handle": "intellibitz",
+  "license": "Apache-2.0",
+  "price": "$0 · Free (Apache-2.0)",
+  "published_unix": 1797254400,
+  "manifest": {
+    "schema": "susi.user-dsl/v1",
+    "id": "starter-fitness-hydration-streak",
+    "kind": "wall",
+    "title": "Fitness & Hydration Streak Ledger",
+    "summary": "Tracks weekly workout consistency, daily steps, and hydration habits purely on your device.",
+    "domain": "Wellness",
+    "allow_code_execution": false,
+    "reusable_bricks": [
+      "item-goal-ledger",
+      "resource-meter",
+      "memory-vault"
+    ],
+    "role": "Personal Wellness Habit Brain",
+    "brain_role": "Personal Wellness Habit Brain",
+    "meta_template": "Log workouts, step counts, and hydration locally with zero cloud health sharing; celebrate streaks and propose gentle recovery on low-energy days.",
+    "brain_meta_template": "Log workouts, step counts, and hydration locally with zero cloud health sharing; celebrate streaks and propose gentle recovery on low-energy days.",
+    "domain_triggers": [
+      "workout",
+      "fitness",
+      "steps",
+      "hydration",
+      "exercise",
+      "streak"
+    ],
+    "verification_rules": [
+      "Weekly active target >= 80% with zero external health data exposure."
+    ],
+    "verification_rule": "Weekly active target >= 80% with zero external health data exposure.",
+    "requires_approval": false,
+    "default_approval_mode": "auto_verified",
+    "sample_inputs": {
+      "workouts_done": 4,
+      "workouts_goal": 5,
+      "avg_steps": 8400,
+      "water_liters": 2.6
+    },
+    "formulas": [
+      {
+        "id": "workout_pct",
+        "label": "Weekly Workout %",
+        "expr": "round2((workouts_done / max(workouts_goal, 1)) * 100)"
+      }
+    ],
+    "rules": [
+      {
+        "id": "workout_gate",
+        "label": "Workouts >= 80%",
+        "metric": "workout_pct",
+        "op": "gte",
+        "threshold": 80,
+        "severity": "warn"
+      },
+      {
+        "id": "hydration_gate",
+        "label": "Water >= 2.0L",
+        "metric": "water_liters",
+        "op": "gte",
+        "threshold": 2,
+        "severity": "warn"
+      }
+    ],
+    "child_walls": []
+  }
+}

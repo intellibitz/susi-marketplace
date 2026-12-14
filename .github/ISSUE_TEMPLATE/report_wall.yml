@@ -1,0 +1,17 @@
+name: Report an Unsafe or Abusive Wall
+description: Flag a community wall for safety review or takedown
+labels: ["safety-report"]
+body:
+  - type: input
+    id: wall_id
+    attributes:
+      label: Wall ID
+      placeholder: "community-example-wall"
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason for report
+    validations:
+      required: true

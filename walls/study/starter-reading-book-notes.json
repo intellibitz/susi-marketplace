@@ -1,0 +1,69 @@
+{
+  "schema": "susi.marketplace-wall/v1",
+  "id": "starter-reading-book-notes",
+  "slug": "reading-book-notes",
+  "version": "1.0.0",
+  "tier": "official_free",
+  "category": "study",
+  "title": "Reading & Book Notes Synthesizer",
+  "summary": "Captures key takeaways, actionable mental models, and reading progress across books and articles.",
+  "domain": "Learning",
+  "publisher_handle": "intellibitz",
+  "license": "Apache-2.0",
+  "price": "$0 · Free (Apache-2.0)",
+  "published_unix": 1797254400,
+  "manifest": {
+    "schema": "susi.user-dsl/v1",
+    "id": "starter-reading-book-notes",
+    "kind": "wall",
+    "title": "Reading & Book Notes Synthesizer",
+    "summary": "Captures key takeaways, actionable mental models, and reading progress across books and articles.",
+    "domain": "Learning",
+    "allow_code_execution": false,
+    "reusable_bricks": [
+      "memory-vault",
+      "thread-organizer",
+      "item-goal-ledger"
+    ],
+    "role": "Personal Knowledge Synthesizer Brain",
+    "brain_role": "Personal Knowledge Synthesizer Brain",
+    "meta_template": "Distill chapter highlights into 3 concise principles and 1 concrete real-life experiment, connecting new insights to previously remembered notes.",
+    "brain_meta_template": "Distill chapter highlights into 3 concise principles and 1 concrete real-life experiment, connecting new insights to previously remembered notes.",
+    "domain_triggers": [
+      "book notes",
+      "reading",
+      "highlights",
+      "summary",
+      "takeaways"
+    ],
+    "verification_rules": [
+      "Each book note captures progress and at least 1 actionable takeaway."
+    ],
+    "verification_rule": "Each book note captures progress and at least 1 actionable takeaway.",
+    "requires_approval": false,
+    "default_approval_mode": "auto_verified",
+    "sample_inputs": {
+      "pages_read": 210,
+      "total_pages": 280,
+      "takeaways_captured": 5
+    },
+    "formulas": [
+      {
+        "id": "reading_pct",
+        "label": "Book Progress %",
+        "expr": "round2((pages_read / max(total_pages, 1)) * 100)"
+      }
+    ],
+    "rules": [
+      {
+        "id": "takeaways_gate",
+        "label": "Takeaways >= 3",
+        "metric": "takeaways_captured",
+        "op": "gte",
+        "threshold": 3,
+        "severity": "warn"
+      }
+    ],
+    "child_walls": []
+  }
+}

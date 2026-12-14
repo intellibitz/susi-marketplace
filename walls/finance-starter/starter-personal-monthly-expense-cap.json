@@ -1,0 +1,81 @@
+{
+  "schema": "susi.marketplace-wall/v1",
+  "id": "starter-personal-monthly-expense-cap",
+  "slug": "personal-monthly-expense-cap",
+  "version": "1.0.0",
+  "tier": "official_free",
+  "category": "finance-starter",
+  "title": "Personal Monthly Expense Cap",
+  "summary": "Tracks everyday household spending against your monthly budget and flags overspend early.",
+  "domain": "Personal Finance",
+  "publisher_handle": "intellibitz",
+  "license": "Apache-2.0",
+  "price": "$0 · Free (Apache-2.0)",
+  "published_unix": 1797254400,
+  "manifest": {
+    "schema": "susi.user-dsl/v1",
+    "id": "starter-personal-monthly-expense-cap",
+    "kind": "wall",
+    "title": "Personal Monthly Expense Cap",
+    "summary": "Tracks everyday household spending against your monthly budget and flags overspend early.",
+    "domain": "Personal Finance",
+    "allow_code_execution": false,
+    "reusable_bricks": [
+      "budget-ledger",
+      "memory-vault",
+      "gate-matrix"
+    ],
+    "role": "Personal Budget Guardian Brain",
+    "brain_role": "Personal Budget Guardian Brain",
+    "meta_template": "Summarize household spending strictly from user-entered amounts, calculate remaining safe daily budget, and warn before discretionary spend breaches the monthly cap.",
+    "brain_meta_template": "Summarize household spending strictly from user-entered amounts, calculate remaining safe daily budget, and warn before discretionary spend breaches the monthly cap.",
+    "domain_triggers": [
+      "monthly budget",
+      "expense cap",
+      "spending limit",
+      "household budget"
+    ],
+    "verification_rules": [
+      "Total monthly spending stays at or below 100% of the user's cap."
+    ],
+    "verification_rule": "Total monthly spending stays at or below 100% of the user's cap.",
+    "requires_approval": true,
+    "default_approval_mode": "approval_gated",
+    "sample_inputs": {
+      "spent_total": 18500,
+      "monthly_cap": 25000,
+      "days_left": 10
+    },
+    "formulas": [
+      {
+        "id": "cap_used_pct",
+        "label": "Budget Used %",
+        "expr": "round2((spent_total / max(monthly_cap, 1)) * 100)"
+      },
+      {
+        "id": "safe_daily_left",
+        "label": "Safe Daily Allowance",
+        "expr": "round2(max(monthly_cap - spent_total, 0) / max(days_left, 1))"
+      }
+    ],
+    "rules": [
+      {
+        "id": "within_cap",
+        "label": "Budget Used <= 100%",
+        "metric": "cap_used_pct",
+        "op": "lte",
+        "threshold": 100,
+        "severity": "fail"
+      },
+      {
+        "id": "early_warning",
+        "label": "Budget Used <= 85%",
+        "metric": "cap_used_pct",
+        "op": "lte",
+        "threshold": 85,
+        "severity": "warn"
+      }
+    ],
+    "child_walls": []
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "susi.marketplace-wall/v1",
+  "id": "starter-meeting-action-item-log",
+  "slug": "meeting-action-item-log",
+  "version": "1.0.0",
+  "tier": "official_free",
+  "category": "productivity",
+  "title": "Meeting Action-Item & Decision Log",
+  "summary": "Turns messy meeting notes into crisp decisions, single owners, due dates, and follow-up checks.",
+  "domain": "Productivity",
+  "publisher_handle": "intellibitz",
+  "license": "Apache-2.0",
+  "price": "$0 · Free (Apache-2.0)",
+  "published_unix": 1797254400,
+  "manifest": {
+    "schema": "susi.user-dsl/v1",
+    "id": "starter-meeting-action-item-log",
+    "kind": "wall",
+    "title": "Meeting Action-Item & Decision Log",
+    "summary": "Turns messy meeting notes into crisp decisions, single owners, due dates, and follow-up checks.",
+    "domain": "Productivity",
+    "allow_code_execution": false,
+    "reusable_bricks": [
+      "thread-organizer",
+      "item-goal-ledger",
+      "memory-vault"
+    ],
+    "role": "Meeting Synthesizer Brain",
+    "brain_role": "Meeting Synthesizer Brain",
+    "meta_template": "Extract explicit decisions, open questions, and action items with one owner and one date each; flag any ownerless action item for immediate clarification.",
+    "brain_meta_template": "Extract explicit decisions, open questions, and action items with one owner and one date each; flag any ownerless action item for immediate clarification.",
+    "domain_triggers": [
+      "meeting notes",
+      "action items",
+      "minutes",
+      "decisions",
+      "standup"
+    ],
+    "verification_rules": [
+      "100% of extracted action items have both an explicit owner and a target date."
+    ],
+    "verification_rule": "100% of extracted action items have both an explicit owner and a target date.",
+    "requires_approval": true,
+    "default_approval_mode": "approval_gated",
+    "sample_inputs": {
+      "owned_items": 6,
+      "total_items": 6,
+      "open_blockers": 1
+    },
+    "formulas": [
+      {
+        "id": "owner_coverage_pct",
+        "label": "Owner Coverage %",
+        "expr": "round2((owned_items / max(total_items, 1)) * 100)"
+      }
+    ],
+    "rules": [
+      {
+        "id": "all_owned",
+        "label": "Owner Coverage = 100%",
+        "metric": "owner_coverage_pct",
+        "op": "gte",
+        "threshold": 100,
+        "severity": "fail"
+      }
+    ],
+    "child_walls": []
+  }
+}

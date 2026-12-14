@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Browse Live Susi Marketplace (Web & 1-Click Install)
+    url: https://susi.thevar.cc/marketplace
+    about: Discover and 1-click install Free Starter & Community Walls directly in Susi Buddy
+  - name: Download Susi Buddy Free ($0) Across 6 Platforms
+    url: https://github.com/intellibitz/susi-buddy
+    about: Flagship showcase, signed 6-OS releases, Scoop & WinGet manifests
+  - name: Susi Marketplace Discussions
+    url: https://github.com/intellibitz/susi-marketplace/discussions
+    about: Share Wall ideas, recipes, and community tips

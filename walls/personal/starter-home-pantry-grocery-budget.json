@@ -1,0 +1,82 @@
+{
+  "schema": "susi.marketplace-wall/v1",
+  "id": "starter-home-pantry-grocery-budget",
+  "slug": "home-pantry-grocery-budget",
+  "version": "1.0.0",
+  "tier": "official_free",
+  "category": "personal",
+  "title": "Home Pantry & Grocery Budget",
+  "summary": "Builds zero-waste weekly grocery lists and checks basket totals against your weekly food budget.",
+  "domain": "Home",
+  "publisher_handle": "intellibitz",
+  "license": "Apache-2.0",
+  "price": "$0 · Free (Apache-2.0)",
+  "published_unix": 1797254400,
+  "manifest": {
+    "schema": "susi.user-dsl/v1",
+    "id": "starter-home-pantry-grocery-budget",
+    "kind": "wall",
+    "title": "Home Pantry & Grocery Budget",
+    "summary": "Builds zero-waste weekly grocery lists and checks basket totals against your weekly food budget.",
+    "domain": "Home",
+    "allow_code_execution": false,
+    "reusable_bricks": [
+      "item-goal-ledger",
+      "budget-ledger",
+      "memory-vault"
+    ],
+    "role": "Household Grocery Planner Brain",
+    "brain_role": "Household Grocery Planner Brain",
+    "meta_template": "Group grocery items by aisle, account for items already in the pantry to cut food waste, and verify the basket stays inside the weekly budget.",
+    "brain_meta_template": "Group grocery items by aisle, account for items already in the pantry to cut food waste, and verify the basket stays inside the weekly budget.",
+    "domain_triggers": [
+      "grocery",
+      "pantry",
+      "shopping list",
+      "weekly food",
+      "meal prep"
+    ],
+    "verification_rules": [
+      "Weekly grocery basket stays within budget and tracks pantry reuse."
+    ],
+    "verification_rule": "Weekly grocery basket stays within budget and tracks pantry reuse.",
+    "requires_approval": false,
+    "default_approval_mode": "auto_verified",
+    "sample_inputs": {
+      "basket_cost": 2600,
+      "weekly_budget": 3200,
+      "pantry_items_reused": 5
+    },
+    "formulas": [
+      {
+        "id": "budget_pct",
+        "label": "Grocery Budget Used %",
+        "expr": "round2((basket_cost / max(weekly_budget, 1)) * 100)"
+      },
+      {
+        "id": "savings_buffer",
+        "label": "Remaining Buffer",
+        "expr": "round2(weekly_budget - basket_cost)"
+      }
+    ],
+    "rules": [
+      {
+        "id": "under_budget",
+        "label": "Basket <= 100% Budget",
+        "metric": "budget_pct",
+        "op": "lte",
+        "threshold": 100,
+        "severity": "fail"
+      },
+      {
+        "id": "buffer_positive",
+        "label": "Positive Buffer >= 0",
+        "metric": "savings_buffer",
+        "op": "gte",
+        "threshold": 0,
+        "severity": "fail"
+      }
+    ],
+    "child_walls": []
+  }
+}

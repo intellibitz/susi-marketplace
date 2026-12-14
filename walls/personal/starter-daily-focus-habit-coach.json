@@ -1,0 +1,82 @@
+{
+  "schema": "susi.marketplace-wall/v1",
+  "id": "starter-daily-focus-habit-coach",
+  "slug": "daily-focus-habit-coach",
+  "version": "1.0.0",
+  "tier": "official_free",
+  "category": "personal",
+  "title": "Daily Focus & Habit Coach",
+  "summary": "Plans realistic daily deep-work blocks and scores daily completion without overwhelm.",
+  "domain": "Personal",
+  "publisher_handle": "intellibitz",
+  "license": "Apache-2.0",
+  "price": "$0 · Free (Apache-2.0)",
+  "published_unix": 1797254400,
+  "manifest": {
+    "schema": "susi.user-dsl/v1",
+    "id": "starter-daily-focus-habit-coach",
+    "kind": "wall",
+    "title": "Daily Focus & Habit Coach",
+    "summary": "Plans realistic daily deep-work blocks and scores daily completion without overwhelm.",
+    "domain": "Personal",
+    "allow_code_execution": false,
+    "reusable_bricks": [
+      "item-goal-ledger",
+      "memory-vault",
+      "roi-value-ledger"
+    ],
+    "role": "Daily Focus & Habit Coach Brain",
+    "brain_role": "Daily Focus & Habit Coach Brain",
+    "meta_template": "Break the user's day into at most 4 high-impact focus blocks, track completion percentage, and keep commitments realistic using remembered personal routines.",
+    "brain_meta_template": "Break the user's day into at most 4 high-impact focus blocks, track completion percentage, and keep commitments realistic using remembered personal routines.",
+    "domain_triggers": [
+      "daily focus",
+      "habit",
+      "deep work",
+      "morning plan",
+      "routine"
+    ],
+    "verification_rules": [
+      "At least 75% of planned focus blocks completed or consciously rescheduled."
+    ],
+    "verification_rule": "At least 75% of planned focus blocks completed or consciously rescheduled.",
+    "requires_approval": true,
+    "default_approval_mode": "approval_gated",
+    "sample_inputs": {
+      "completed_blocks": 3,
+      "planned_blocks": 4,
+      "distraction_mins": 20
+    },
+    "formulas": [
+      {
+        "id": "focus_pct",
+        "label": "Focus Completion %",
+        "expr": "round2((completed_blocks / max(planned_blocks, 1)) * 100)"
+      },
+      {
+        "id": "distraction_ratio",
+        "label": "Distraction Minutes",
+        "expr": "distraction_mins"
+      }
+    ],
+    "rules": [
+      {
+        "id": "focus_target",
+        "label": "Focus >= 75%",
+        "metric": "focus_pct",
+        "op": "gte",
+        "threshold": 75,
+        "severity": "fail"
+      },
+      {
+        "id": "distraction_cap",
+        "label": "Distractions <= 45m",
+        "metric": "distraction_ratio",
+        "op": "lte",
+        "threshold": 45,
+        "severity": "warn"
+      }
+    ],
+    "child_walls": []
+  }
+}

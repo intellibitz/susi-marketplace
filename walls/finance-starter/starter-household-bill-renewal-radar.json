@@ -1,0 +1,83 @@
+{
+  "schema": "susi.marketplace-wall/v1",
+  "id": "starter-household-bill-renewal-radar",
+  "slug": "household-bill-renewal-radar",
+  "version": "1.0.0",
+  "tier": "official_free",
+  "category": "finance-starter",
+  "title": "Household Bill & Renewal Radar",
+  "summary": "Tracks recurring utilities, subscriptions, and insurance renewals so nothing auto-renews by surprise.",
+  "domain": "Home",
+  "publisher_handle": "intellibitz",
+  "license": "Apache-2.0",
+  "price": "$0 · Free (Apache-2.0)",
+  "published_unix": 1797254400,
+  "manifest": {
+    "schema": "susi.user-dsl/v1",
+    "id": "starter-household-bill-renewal-radar",
+    "kind": "wall",
+    "title": "Household Bill & Renewal Radar",
+    "summary": "Tracks recurring utilities, subscriptions, and insurance renewals so nothing auto-renews by surprise.",
+    "domain": "Home",
+    "allow_code_execution": false,
+    "reusable_bricks": [
+      "budget-ledger",
+      "item-goal-ledger",
+      "risk-shield"
+    ],
+    "role": "Renewal & Subscription Guard Brain",
+    "brain_role": "Renewal & Subscription Guard Brain",
+    "meta_template": "Audit recurring monthly and annual subscriptions, highlight unused renewals coming due within 14 days, and calculate annualized savings from cancellations.",
+    "brain_meta_template": "Audit recurring monthly and annual subscriptions, highlight unused renewals coming due within 14 days, and calculate annualized savings from cancellations.",
+    "domain_triggers": [
+      "subscription",
+      "renewal",
+      "utility bill",
+      "auto-renew",
+      "recurring"
+    ],
+    "verification_rules": [
+      "Every renewal due within 14 days is explicitly reviewed before auto-charge."
+    ],
+    "verification_rule": "Every renewal due within 14 days is explicitly reviewed before auto-charge.",
+    "requires_approval": true,
+    "default_approval_mode": "approval_gated",
+    "sample_inputs": {
+      "reviewed_bills": 5,
+      "due_soon_bills": 5,
+      "monthly_sub_spend": 1450,
+      "sub_cap": 2000
+    },
+    "formulas": [
+      {
+        "id": "review_pct",
+        "label": "Due Bills Reviewed %",
+        "expr": "round2((reviewed_bills / max(due_soon_bills, 1)) * 100)"
+      },
+      {
+        "id": "annual_sub_cost",
+        "label": "Annualized Subscription Cost",
+        "expr": "round2(monthly_sub_spend * 12)"
+      }
+    ],
+    "rules": [
+      {
+        "id": "bills_reviewed",
+        "label": "Due Bills Reviewed = 100%",
+        "metric": "review_pct",
+        "op": "gte",
+        "threshold": 100,
+        "severity": "fail"
+      },
+      {
+        "id": "sub_within_cap",
+        "label": "Subscriptions <= Cap",
+        "metric": "monthly_sub_spend",
+        "op": "lte",
+        "threshold": 2000,
+        "severity": "warn"
+      }
+    ],
+    "child_walls": []
+  }
+}

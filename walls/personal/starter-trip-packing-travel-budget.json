@@ -1,0 +1,84 @@
+{
+  "schema": "susi.marketplace-wall/v1",
+  "id": "starter-trip-packing-travel-budget",
+  "slug": "trip-packing-travel-budget",
+  "version": "1.0.0",
+  "tier": "official_free",
+  "category": "personal",
+  "title": "Trip Packing & Travel Budget Check",
+  "summary": "Verifies flights, lodging, daily spend buffer, and essential packing readiness before departure.",
+  "domain": "Travel",
+  "publisher_handle": "intellibitz",
+  "license": "Apache-2.0",
+  "price": "$0 · Free (Apache-2.0)",
+  "published_unix": 1797254400,
+  "manifest": {
+    "schema": "susi.user-dsl/v1",
+    "id": "starter-trip-packing-travel-budget",
+    "kind": "wall",
+    "title": "Trip Packing & Travel Budget Check",
+    "summary": "Verifies flights, lodging, daily spend buffer, and essential packing readiness before departure.",
+    "domain": "Travel",
+    "allow_code_execution": false,
+    "reusable_bricks": [
+      "item-goal-ledger",
+      "budget-ledger",
+      "gate-matrix"
+    ],
+    "role": "Travel Readiness Brain",
+    "brain_role": "Travel Readiness Brain",
+    "meta_template": "Reconcile transport, stay, food, and emergency reserve against total trip budget and verify essential documents and packing items are checked off.",
+    "brain_meta_template": "Reconcile transport, stay, food, and emergency reserve against total trip budget and verify essential documents and packing items are checked off.",
+    "domain_triggers": [
+      "trip",
+      "travel budget",
+      "packing list",
+      "vacation",
+      "itinerary"
+    ],
+    "verification_rules": [
+      "Total trip cost stays within budget with at least 10% contingency reserve."
+    ],
+    "verification_rule": "Total trip cost stays within budget with at least 10% contingency reserve.",
+    "requires_approval": true,
+    "default_approval_mode": "approval_gated",
+    "sample_inputs": {
+      "booked_cost": 32000,
+      "daily_est": 2500,
+      "trip_days": 4,
+      "trip_budget": 48000,
+      "packed_pct": 95
+    },
+    "formulas": [
+      {
+        "id": "projected_total",
+        "label": "Projected Trip Cost",
+        "expr": "round2(booked_cost + (daily_est * trip_days))"
+      },
+      {
+        "id": "reserve_pct",
+        "label": "Contingency Reserve %",
+        "expr": "round2(((trip_budget - (booked_cost + (daily_est * trip_days))) / max(trip_budget, 1)) * 100)"
+      }
+    ],
+    "rules": [
+      {
+        "id": "reserve_gate",
+        "label": "Contingency >= 10%",
+        "metric": "reserve_pct",
+        "op": "gte",
+        "threshold": 10,
+        "severity": "fail"
+      },
+      {
+        "id": "packing_gate",
+        "label": "Packing >= 90%",
+        "metric": "packed_pct",
+        "op": "gte",
+        "threshold": 90,
+        "severity": "warn"
+      }
+    ],
+    "child_walls": []
+  }
+}

@@ -1,0 +1,41 @@
+name: Submit a Free Apache-2.0 Community Wall
+description: Submit a declarative susi.user-dsl/v1 Wall for inclusion in Susi Marketplace ($0 free)
+labels: ["community-wall", "review-queue"]
+body:
+  - type: markdown
+    attributes:
+      value: "Tip: You can also publish directly in 1 click inside **Susi Buddy → Settings → Marketplace → Publish Free to Marketplace**."
+  - type: input
+    id: handle
+    attributes:
+      label: Public Publisher Handle (no email address)
+      placeholder: "@your-handle"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - personal
+        - productivity
+        - finance-starter
+        - study
+        - local-business
+        - developer-byok
+    validations:
+      required: true
+  - type: textarea
+    id: manifest
+    attributes:
+      label: Declarative susi.user-dsl/v1 JSON (allow_code_execution must be false)
+      render: json
+    validations:
+      required: true
+  - type: checkboxes
+    id: attest
+    attributes:
+      label: Safety & Open Licence Attestation
+      options:
+        - label: I grant an Apache-2.0 licence ($0 free) and confirm this Wall contains zero executable code, zero external tracking URLs, zero secrets, and zero personal PII.
+          required: true

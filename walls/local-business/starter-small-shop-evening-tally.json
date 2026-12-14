@@ -1,0 +1,75 @@
+{
+  "schema": "susi.marketplace-wall/v1",
+  "id": "starter-small-shop-evening-tally",
+  "slug": "small-shop-evening-tally",
+  "version": "1.0.0",
+  "tier": "official_free",
+  "category": "local-business",
+  "title": "Small Shop Evening Cash & Stock Tally Starter",
+  "summary": "Simple end-of-day drawer reconciliation checking cash, UPI receipts, and opening float.",
+  "domain": "Small Business Starter",
+  "publisher_handle": "intellibitz",
+  "license": "Apache-2.0",
+  "price": "$0 · Free (Apache-2.0)",
+  "published_unix": 1797254400,
+  "manifest": {
+    "schema": "susi.user-dsl/v1",
+    "id": "starter-small-shop-evening-tally",
+    "kind": "wall",
+    "title": "Small Shop Evening Cash & Stock Tally Starter",
+    "summary": "Simple end-of-day drawer reconciliation checking cash, UPI receipts, and opening float.",
+    "domain": "Small Business Starter",
+    "allow_code_execution": false,
+    "reusable_bricks": [
+      "budget-ledger",
+      "gate-matrix",
+      "item-goal-ledger"
+    ],
+    "role": "Daily Shop Cash Tally Brain",
+    "brain_role": "Daily Shop Cash Tally Brain",
+    "meta_template": "Reconcile opening cash float plus cash and UPI sales minus expenses against actual closing drawer count, flagging any non-zero variance for owner sign-off.",
+    "brain_meta_template": "Reconcile opening cash float plus cash and UPI sales minus expenses against actual closing drawer count, flagging any non-zero variance for owner sign-off.",
+    "domain_triggers": [
+      "cash tally",
+      "shop close",
+      "daily cash",
+      "drawer count",
+      "upi sales"
+    ],
+    "verification_rules": [
+      "Closing cash drawer variance reconciles within +/- 0 tolerance before sign-off."
+    ],
+    "verification_rule": "Closing cash drawer variance reconciles within +/- 0 tolerance before sign-off.",
+    "requires_approval": true,
+    "default_approval_mode": "approval_gated",
+    "sample_inputs": {
+      "opening_float": 2000,
+      "cash_sales": 9400,
+      "cash_expenses": 650,
+      "actual_drawer": 10750
+    },
+    "formulas": [
+      {
+        "id": "expected_drawer",
+        "label": "Expected Closing Cash",
+        "expr": "round2(opening_float + cash_sales - cash_expenses)"
+      },
+      {
+        "id": "cash_variance",
+        "label": "Drawer Variance",
+        "expr": "round2(actual_drawer - (opening_float + cash_sales - cash_expenses))"
+      }
+    ],
+    "rules": [
+      {
+        "id": "zero_variance",
+        "label": "Drawer Variance = 0",
+        "metric": "cash_variance",
+        "op": "eq",
+        "threshold": 0,
+        "severity": "fail"
+      }
+    ],
+    "child_walls": []
+  }
+}
