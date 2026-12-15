@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "cc.thevar.susi/marketplace",
+  "title": "Susi Marketplace & Buddy MCP",
+  "description": "Public zero-auth read-only Susi Marketplace MCP (Apache-2.0 free walls) and OAuth 2.1 Personal Capsule MCP for Susi Buddy.",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "websiteUrl": "https://susi.thevar.cc/marketplace",
+  "repository": {
+    "url": "https://github.com/intellibitz/susi-marketplace",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://licence.thevar.cc/v1/market/mcp",
+      "description": "Public zero-auth read-only Susi Marketplace MCP 2025-11-25 server (Apache-2.0 free walls only)."
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://licence.thevar.cc/v1/mcp",
+      "description": "OAuth 2.1 authenticated Susi Buddy Personal Capsule & Marketplace MCP 2025-11-25 server."
+    }
+  ]
+}

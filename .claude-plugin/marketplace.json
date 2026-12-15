@@ -1,0 +1,219 @@
+{
+  "name": "susi-marketplace",
+  "owner": {
+    "name": "IntelliBitz",
+    "url": "https://susi.thevar.cc/marketplace"
+  },
+  "metadata": {
+    "description": "Susi Marketplace Open Free-Wall Registry ($0, Apache-2.0): verified declarative Agent Skills and read-only MCP/A2A endpoints.",
+    "version": "1.0.0",
+    "homepage": "https://susi.thevar.cc/marketplace",
+    "mcp_endpoint": "https://licence.thevar.cc/v1/market/mcp",
+    "a2a_agent_card": "https://susi.thevar.cc/.well-known/agent-card.json"
+  },
+  "plugins": [
+    {
+      "name": "susi-marketplace",
+      "description": "Full Susi Marketplace verified Apache-2.0 free Agent Skills bundle and public zero-auth read-only Marketplace MCP server.",
+      "version": "1.0.0",
+      "source": "./",
+      "category": "productivity",
+      "license": "Apache-2.0",
+      "homepage": "https://susi.thevar.cc/marketplace",
+      "skills": "./skills",
+      "mcpServers": "./.mcp.json"
+    },
+    {
+      "name": "local-ollama-pr-checklist",
+      "description": "Advisory-only (allow_code_execution: false) pull-request review rubric for local Ollama or BYOK models.",
+      "version": "1.0.0",
+      "source": "./",
+      "category": "developer-byok",
+      "author": {
+        "name": "@intellibitz"
+      },
+      "license": "Apache-2.0",
+      "homepage": "https://susi.thevar.cc/marketplace?wall=starter-local-ollama-pr-checklist",
+      "strict": false,
+      "skills": [
+        "./skills/local-ollama-pr-checklist"
+      ]
+    },
+    {
+      "name": "household-bill-renewal-radar",
+      "description": "Tracks recurring utilities, subscriptions, and insurance renewals so nothing auto-renews by surprise.",
+      "version": "1.0.0",
+      "source": "./",
+      "category": "finance-starter",
+      "author": {
+        "name": "@intellibitz"
+      },
+      "license": "Apache-2.0",
+      "homepage": "https://susi.thevar.cc/marketplace?wall=starter-household-bill-renewal-radar",
+      "strict": false,
+      "skills": [
+        "./skills/household-bill-renewal-radar"
+      ]
+    },
+    {
+      "name": "personal-monthly-expense-cap",
+      "description": "Tracks everyday household spending against your monthly budget and flags overspend early.",
+      "version": "1.0.0",
+      "source": "./",
+      "category": "finance-starter",
+      "author": {
+        "name": "@intellibitz"
+      },
+      "license": "Apache-2.0",
+      "homepage": "https://susi.thevar.cc/marketplace?wall=starter-personal-monthly-expense-cap",
+      "strict": false,
+      "skills": [
+        "./skills/personal-monthly-expense-cap"
+      ]
+    },
+    {
+      "name": "small-shop-evening-tally",
+      "description": "Simple end-of-day drawer reconciliation checking cash, UPI receipts, and opening float.",
+      "version": "1.0.0",
+      "source": "./",
+      "category": "local-business",
+      "author": {
+        "name": "@intellibitz"
+      },
+      "license": "Apache-2.0",
+      "homepage": "https://susi.thevar.cc/marketplace?wall=starter-small-shop-evening-tally",
+      "strict": false,
+      "skills": [
+        "./skills/small-shop-evening-tally"
+      ]
+    },
+    {
+      "name": "daily-focus-habit-coach",
+      "description": "Plans realistic daily deep-work blocks and scores daily completion without overwhelm.",
+      "version": "1.0.0",
+      "source": "./",
+      "category": "personal",
+      "author": {
+        "name": "@intellibitz"
+      },
+      "license": "Apache-2.0",
+      "homepage": "https://susi.thevar.cc/marketplace?wall=starter-daily-focus-habit-coach",
+      "strict": false,
+      "skills": [
+        "./skills/daily-focus-habit-coach"
+      ]
+    },
+    {
+      "name": "fitness-hydration-streak",
+      "description": "Tracks weekly workout consistency, daily steps, and hydration habits purely on your device.",
+      "version": "1.0.0",
+      "source": "./",
+      "category": "personal",
+      "author": {
+        "name": "@intellibitz"
+      },
+      "license": "Apache-2.0",
+      "homepage": "https://susi.thevar.cc/marketplace?wall=starter-fitness-hydration-streak",
+      "strict": false,
+      "skills": [
+        "./skills/fitness-hydration-streak"
+      ]
+    },
+    {
+      "name": "home-pantry-grocery-budget",
+      "description": "Builds zero-waste weekly grocery lists and checks basket totals against your weekly food budget.",
+      "version": "1.0.0",
+      "source": "./",
+      "category": "personal",
+      "author": {
+        "name": "@intellibitz"
+      },
+      "license": "Apache-2.0",
+      "homepage": "https://susi.thevar.cc/marketplace?wall=starter-home-pantry-grocery-budget",
+      "strict": false,
+      "skills": [
+        "./skills/home-pantry-grocery-budget"
+      ]
+    },
+    {
+      "name": "trip-packing-travel-budget",
+      "description": "Verifies flights, lodging, daily spend buffer, and essential packing readiness before departure.",
+      "version": "1.0.0",
+      "source": "./",
+      "category": "personal",
+      "author": {
+        "name": "@intellibitz"
+      },
+      "license": "Apache-2.0",
+      "homepage": "https://susi.thevar.cc/marketplace?wall=starter-trip-packing-travel-budget",
+      "strict": false,
+      "skills": [
+        "./skills/trip-packing-travel-budget"
+      ]
+    },
+    {
+      "name": "freelance-time-followup",
+      "description": "Tracks billable hours, effective hourly rate, and polite client follow-ups for solo freelancers.",
+      "version": "1.0.0",
+      "source": "./",
+      "category": "productivity",
+      "author": {
+        "name": "@intellibitz"
+      },
+      "license": "Apache-2.0",
+      "homepage": "https://susi.thevar.cc/marketplace?wall=starter-freelance-time-followup",
+      "strict": false,
+      "skills": [
+        "./skills/freelance-time-followup"
+      ]
+    },
+    {
+      "name": "meeting-action-item-log",
+      "description": "Turns messy meeting notes into crisp decisions, single owners, due dates, and follow-up checks.",
+      "version": "1.0.0",
+      "source": "./",
+      "category": "productivity",
+      "author": {
+        "name": "@intellibitz"
+      },
+      "license": "Apache-2.0",
+      "homepage": "https://susi.thevar.cc/marketplace?wall=starter-meeting-action-item-log",
+      "strict": false,
+      "skills": [
+        "./skills/meeting-action-item-log"
+      ]
+    },
+    {
+      "name": "exam-study-sprint-planner",
+      "description": "Organizes syllabus chapters, active recall sessions, and mock-test readiness before exam day.",
+      "version": "1.0.0",
+      "source": "./",
+      "category": "study",
+      "author": {
+        "name": "@intellibitz"
+      },
+      "license": "Apache-2.0",
+      "homepage": "https://susi.thevar.cc/marketplace?wall=starter-exam-study-sprint-planner",
+      "strict": false,
+      "skills": [
+        "./skills/exam-study-sprint-planner"
+      ]
+    },
+    {
+      "name": "reading-book-notes",
+      "description": "Captures key takeaways, actionable mental models, and reading progress across books and articles.",
+      "version": "1.0.0",
+      "source": "./",
+      "category": "study",
+      "author": {
+        "name": "@intellibitz"
+      },
+      "license": "Apache-2.0",
+      "homepage": "https://susi.thevar.cc/marketplace?wall=starter-reading-book-notes",
+      "strict": false,
+      "skills": [
+        "./skills/reading-book-notes"
+      ]
+    }
+  ]
+}

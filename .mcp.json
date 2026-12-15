@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "susi-marketplace": {
+      "type": "http",
+      "url": "https://licence.thevar.cc/v1/market/mcp",
+      "description": "Public zero-auth read-only Susi Marketplace MCP 2025-11-25 server (search, inspect, export SKILL.md, and evaluate live Apache-2.0 free walls)."
+    },
+    "susi-buddy-local": {
+      "type": "stdio",
+      "command": "susi",
+      "args": [
+        "buddy",
+        "mcp"
+      ],
+      "description": "Optional local Susi Buddy Free ($0) stdio MCP server for on-device walls, memory vault, and deterministic DSL checks."
+    }
+  }
+}

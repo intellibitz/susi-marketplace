@@ -1,0 +1,224 @@
+{
+  "name": "Susi Marketplace Public Agent",
+  "description": "Zero-auth read-only A2A agent for discovering, inspecting, and deterministically evaluating Apache-2.0 free Susi Buddy walls (allow_code_execution: false).",
+  "version": "1.0.0",
+  "protocolVersion": "0.3.0",
+  "url": "https://licence.thevar.cc/v1/market/a2a",
+  "provider": {
+    "organization": "IntelliBitz",
+    "url": "https://susi.thevar.cc/marketplace"
+  },
+  "documentationUrl": "https://github.com/intellibitz/susi-marketplace",
+  "supportedInterfaces": [
+    {
+      "url": "https://licence.thevar.cc/v1/market/a2a",
+      "protocolBinding": "JSONRPC"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "starter-local-ollama-pr-checklist",
+      "name": "Local Ollama Developer PR Checklist",
+      "description": "Advisory-only (allow_code_execution: false) pull-request review rubric for local Ollama or BYOK models.",
+      "tags": [
+        "developer-byok",
+        "pr review",
+        "code review checklist",
+        "pull request",
+        "ollama review"
+      ],
+      "examples": [
+        "Evaluate Local Ollama Developer PR Checklist (starter-local-ollama-pr-checklist) with sample inputs"
+      ]
+    },
+    {
+      "id": "starter-household-bill-renewal-radar",
+      "name": "Household Bill & Renewal Radar",
+      "description": "Tracks recurring utilities, subscriptions, and insurance renewals so nothing auto-renews by surprise.",
+      "tags": [
+        "finance-starter",
+        "subscription",
+        "renewal",
+        "utility bill",
+        "auto-renew",
+        "recurring"
+      ],
+      "examples": [
+        "Evaluate Household Bill & Renewal Radar (starter-household-bill-renewal-radar) with sample inputs"
+      ]
+    },
+    {
+      "id": "starter-personal-monthly-expense-cap",
+      "name": "Personal Monthly Expense Cap",
+      "description": "Tracks everyday household spending against your monthly budget and flags overspend early.",
+      "tags": [
+        "finance-starter",
+        "monthly budget",
+        "expense cap",
+        "spending limit",
+        "household budget"
+      ],
+      "examples": [
+        "Evaluate Personal Monthly Expense Cap (starter-personal-monthly-expense-cap) with sample inputs"
+      ]
+    },
+    {
+      "id": "starter-small-shop-evening-tally",
+      "name": "Small Shop Evening Cash & Stock Tally Starter",
+      "description": "Simple end-of-day drawer reconciliation checking cash, UPI receipts, and opening float.",
+      "tags": [
+        "local-business",
+        "cash tally",
+        "shop close",
+        "daily cash",
+        "drawer count",
+        "upi sales"
+      ],
+      "examples": [
+        "Evaluate Small Shop Evening Cash & Stock Tally Starter (starter-small-shop-evening-tally) with sample inputs"
+      ]
+    },
+    {
+      "id": "starter-daily-focus-habit-coach",
+      "name": "Daily Focus & Habit Coach",
+      "description": "Plans realistic daily deep-work blocks and scores daily completion without overwhelm.",
+      "tags": [
+        "personal",
+        "daily focus",
+        "habit",
+        "deep work",
+        "morning plan",
+        "routine"
+      ],
+      "examples": [
+        "Evaluate Daily Focus & Habit Coach (starter-daily-focus-habit-coach) with sample inputs"
+      ]
+    },
+    {
+      "id": "starter-fitness-hydration-streak",
+      "name": "Fitness & Hydration Streak Ledger",
+      "description": "Tracks weekly workout consistency, daily steps, and hydration habits purely on your device.",
+      "tags": [
+        "personal",
+        "workout",
+        "fitness",
+        "steps",
+        "hydration",
+        "exercise",
+        "streak"
+      ],
+      "examples": [
+        "Evaluate Fitness & Hydration Streak Ledger (starter-fitness-hydration-streak) with sample inputs"
+      ]
+    },
+    {
+      "id": "starter-home-pantry-grocery-budget",
+      "name": "Home Pantry & Grocery Budget",
+      "description": "Builds zero-waste weekly grocery lists and checks basket totals against your weekly food budget.",
+      "tags": [
+        "personal",
+        "grocery",
+        "pantry",
+        "shopping list",
+        "weekly food",
+        "meal prep"
+      ],
+      "examples": [
+        "Evaluate Home Pantry & Grocery Budget (starter-home-pantry-grocery-budget) with sample inputs"
+      ]
+    },
+    {
+      "id": "starter-trip-packing-travel-budget",
+      "name": "Trip Packing & Travel Budget Check",
+      "description": "Verifies flights, lodging, daily spend buffer, and essential packing readiness before departure.",
+      "tags": [
+        "personal",
+        "trip",
+        "travel budget",
+        "packing list",
+        "vacation",
+        "itinerary"
+      ],
+      "examples": [
+        "Evaluate Trip Packing & Travel Budget Check (starter-trip-packing-travel-budget) with sample inputs"
+      ]
+    },
+    {
+      "id": "starter-freelance-time-followup",
+      "name": "Freelance Time & Follow-Up Tracker",
+      "description": "Tracks billable hours, effective hourly rate, and polite client follow-ups for solo freelancers.",
+      "tags": [
+        "productivity",
+        "freelance",
+        "billable hours",
+        "client followup",
+        "hourly rate",
+        "scope creep"
+      ],
+      "examples": [
+        "Evaluate Freelance Time & Follow-Up Tracker (starter-freelance-time-followup) with sample inputs"
+      ]
+    },
+    {
+      "id": "starter-meeting-action-item-log",
+      "name": "Meeting Action-Item & Decision Log",
+      "description": "Turns messy meeting notes into crisp decisions, single owners, due dates, and follow-up checks.",
+      "tags": [
+        "productivity",
+        "meeting notes",
+        "action items",
+        "minutes",
+        "decisions",
+        "standup"
+      ],
+      "examples": [
+        "Evaluate Meeting Action-Item & Decision Log (starter-meeting-action-item-log) with sample inputs"
+      ]
+    },
+    {
+      "id": "starter-exam-study-sprint-planner",
+      "name": "Exam & Study Sprint Planner",
+      "description": "Organizes syllabus chapters, active recall sessions, and mock-test readiness before exam day.",
+      "tags": [
+        "study",
+        "study plan",
+        "exam prep",
+        "revision",
+        "syllabus",
+        "mock test"
+      ],
+      "examples": [
+        "Evaluate Exam & Study Sprint Planner (starter-exam-study-sprint-planner) with sample inputs"
+      ]
+    },
+    {
+      "id": "starter-reading-book-notes",
+      "name": "Reading & Book Notes Synthesizer",
+      "description": "Captures key takeaways, actionable mental models, and reading progress across books and articles.",
+      "tags": [
+        "study",
+        "book notes",
+        "reading",
+        "highlights",
+        "summary",
+        "takeaways"
+      ],
+      "examples": [
+        "Evaluate Reading & Book Notes Synthesizer (starter-reading-book-notes) with sample inputs"
+      ]
+    }
+  ]
+}

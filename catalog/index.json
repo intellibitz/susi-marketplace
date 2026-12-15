@@ -2,6 +2,19 @@
   "schema": "susi.marketplace-catalog/v1",
   "portal": "https://susi.thevar.cc/marketplace",
   "api": "https://licence.thevar.cc/v1/market/community",
+  "world_interop": {
+    "mcp_public_url": "https://licence.thevar.cc/v1/market/mcp",
+    "mcp_oauth_url": "https://licence.thevar.cc/v1/mcp",
+    "a2a_url": "https://licence.thevar.cc/v1/market/a2a",
+    "openapi_url": "https://licence.thevar.cc/v1/openapi.json",
+    "claude_marketplace": ".claude-plugin/marketplace.json",
+    "cursor_marketplace": ".cursor-plugin/marketplace.json",
+    "gemini_extension": "gemini-extension.json",
+    "mcp_json": ".mcp.json",
+    "mcp_registry_server": "server.json",
+    "a2a_agent_card": "agent-card.json",
+    "skills_dir": "skills"
+  },
   "total": 12,
   "official_free_count": 12,
   "community_count": 0,
@@ -19,6 +32,7 @@
       "license": "Apache-2.0",
       "price": "$0 · Free (Apache-2.0)",
       "file": "walls/developer-byok/starter-local-ollama-pr-checklist.json",
+      "skill_file": "skills/local-ollama-pr-checklist/SKILL.md",
       "install_url": "https://susi.thevar.cc/marketplace?wall=starter-local-ollama-pr-checklist",
       "cli_install": "susi vault market install starter-local-ollama-pr-checklist"
     },
@@ -35,6 +49,7 @@
       "license": "Apache-2.0",
       "price": "$0 · Free (Apache-2.0)",
       "file": "walls/finance-starter/starter-household-bill-renewal-radar.json",
+      "skill_file": "skills/household-bill-renewal-radar/SKILL.md",
       "install_url": "https://susi.thevar.cc/marketplace?wall=starter-household-bill-renewal-radar",
       "cli_install": "susi vault market install starter-household-bill-renewal-radar"
     },
@@ -51,6 +66,7 @@
       "license": "Apache-2.0",
       "price": "$0 · Free (Apache-2.0)",
       "file": "walls/finance-starter/starter-personal-monthly-expense-cap.json",
+      "skill_file": "skills/personal-monthly-expense-cap/SKILL.md",
       "install_url": "https://susi.thevar.cc/marketplace?wall=starter-personal-monthly-expense-cap",
       "cli_install": "susi vault market install starter-personal-monthly-expense-cap"
     },
@@ -67,6 +83,7 @@
       "license": "Apache-2.0",
       "price": "$0 · Free (Apache-2.0)",
       "file": "walls/local-business/starter-small-shop-evening-tally.json",
+      "skill_file": "skills/small-shop-evening-tally/SKILL.md",
       "install_url": "https://susi.thevar.cc/marketplace?wall=starter-small-shop-evening-tally",
       "cli_install": "susi vault market install starter-small-shop-evening-tally"
     },
@@ -83,6 +100,7 @@
       "license": "Apache-2.0",
       "price": "$0 · Free (Apache-2.0)",
       "file": "walls/personal/starter-daily-focus-habit-coach.json",
+      "skill_file": "skills/daily-focus-habit-coach/SKILL.md",
       "install_url": "https://susi.thevar.cc/marketplace?wall=starter-daily-focus-habit-coach",
       "cli_install": "susi vault market install starter-daily-focus-habit-coach"
     },
@@ -99,6 +117,7 @@
       "license": "Apache-2.0",
       "price": "$0 · Free (Apache-2.0)",
       "file": "walls/personal/starter-fitness-hydration-streak.json",
+      "skill_file": "skills/fitness-hydration-streak/SKILL.md",
       "install_url": "https://susi.thevar.cc/marketplace?wall=starter-fitness-hydration-streak",
       "cli_install": "susi vault market install starter-fitness-hydration-streak"
     },
@@ -115,6 +134,7 @@
       "license": "Apache-2.0",
       "price": "$0 · Free (Apache-2.0)",
       "file": "walls/personal/starter-home-pantry-grocery-budget.json",
+      "skill_file": "skills/home-pantry-grocery-budget/SKILL.md",
       "install_url": "https://susi.thevar.cc/marketplace?wall=starter-home-pantry-grocery-budget",
       "cli_install": "susi vault market install starter-home-pantry-grocery-budget"
     },
@@ -131,6 +151,7 @@
       "license": "Apache-2.0",
       "price": "$0 · Free (Apache-2.0)",
       "file": "walls/personal/starter-trip-packing-travel-budget.json",
+      "skill_file": "skills/trip-packing-travel-budget/SKILL.md",
       "install_url": "https://susi.thevar.cc/marketplace?wall=starter-trip-packing-travel-budget",
       "cli_install": "susi vault market install starter-trip-packing-travel-budget"
     },
@@ -147,6 +168,7 @@
       "license": "Apache-2.0",
       "price": "$0 · Free (Apache-2.0)",
       "file": "walls/productivity/starter-freelance-time-followup.json",
+      "skill_file": "skills/freelance-time-followup/SKILL.md",
       "install_url": "https://susi.thevar.cc/marketplace?wall=starter-freelance-time-followup",
       "cli_install": "susi vault market install starter-freelance-time-followup"
     },
@@ -163,6 +185,7 @@
       "license": "Apache-2.0",
       "price": "$0 · Free (Apache-2.0)",
       "file": "walls/productivity/starter-meeting-action-item-log.json",
+      "skill_file": "skills/meeting-action-item-log/SKILL.md",
       "install_url": "https://susi.thevar.cc/marketplace?wall=starter-meeting-action-item-log",
       "cli_install": "susi vault market install starter-meeting-action-item-log"
     },
@@ -179,6 +202,7 @@
       "license": "Apache-2.0",
       "price": "$0 · Free (Apache-2.0)",
       "file": "walls/study/starter-exam-study-sprint-planner.json",
+      "skill_file": "skills/exam-study-sprint-planner/SKILL.md",
       "install_url": "https://susi.thevar.cc/marketplace?wall=starter-exam-study-sprint-planner",
       "cli_install": "susi vault market install starter-exam-study-sprint-planner"
     },
@@ -195,6 +219,7 @@
       "license": "Apache-2.0",
       "price": "$0 · Free (Apache-2.0)",
       "file": "walls/study/starter-reading-book-notes.json",
+      "skill_file": "skills/reading-book-notes/SKILL.md",
       "install_url": "https://susi.thevar.cc/marketplace?wall=starter-reading-book-notes",
       "cli_install": "susi vault market install starter-reading-book-notes"
     }

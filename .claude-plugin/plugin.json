@@ -1,0 +1,23 @@
+{
+  "name": "susi-marketplace",
+  "version": "1.0.0",
+  "description": "Susi Marketplace Open Free-Wall Registry (Apache-2.0): verified $0 declarative Agent Skills & zero-auth read-only Marketplace MCP server.",
+  "author": {
+    "name": "IntelliBitz",
+    "url": "https://susi.thevar.cc/marketplace"
+  },
+  "homepage": "https://susi.thevar.cc/marketplace",
+  "repository": "https://github.com/intellibitz/susi-marketplace",
+  "license": "Apache-2.0",
+  "keywords": [
+    "susi",
+    "susi-buddy",
+    "susi-marketplace",
+    "mcp",
+    "agent-skills",
+    "local-first",
+    "declarative-dsl"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json"
+}
