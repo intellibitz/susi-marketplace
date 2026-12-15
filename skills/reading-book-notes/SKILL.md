@@ -31,7 +31,7 @@ Captures key takeaways, actionable mental models, and reading progress across bo
 
 - **Declarative Only:** `allow_code_execution: false` (`susi.user-dsl/v1`, `child_walls: []`, `Apache-2.0`, `$0`).
 - **Zero Scripts / Zero Hooks:** Never executes shell commands, touches local files, or sends hidden network beacons.
-- **Approval Default:** `auto_verified` · **Susi Lego Bricks:** `memory-vault`, `thread-organizer`, `item-goal-ledger`.
+- **Approval Default:** `auto_verified` · **Built-in Capabilities:** `memory-vault`, `thread-organizer`, `item-goal-ledger`.
 
 ## Role & Instructions
 

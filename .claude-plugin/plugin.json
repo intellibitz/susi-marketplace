@@ -1,7 +1,7 @@
 {
   "name": "susi-marketplace",
   "version": "1.0.0",
-  "description": "Susi Marketplace Open Free-Wall Registry (Apache-2.0): verified $0 declarative Agent Skills & zero-auth read-only Marketplace MCP server.",
+  "description": "Susi Marketplace Open Plugin & Skill Registry (Apache-2.0): verified $0 declarative Agent Skills & zero-auth read-only Marketplace MCP server.",
   "author": {
     "name": "IntelliBitz",
     "url": "https://susi.thevar.cc/marketplace"
@@ -16,7 +16,7 @@
     "mcp",
     "agent-skills",
     "local-first",
-    "declarative-dsl"
+    "declarative-skills"
   ],
   "skills": "./skills",
   "mcpServers": "./.mcp.json"

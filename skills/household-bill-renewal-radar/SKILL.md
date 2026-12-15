@@ -31,7 +31,7 @@ Tracks recurring utilities, subscriptions, and insurance renewals so nothing aut
 
 - **Declarative Only:** `allow_code_execution: false` (`susi.user-dsl/v1`, `child_walls: []`, `Apache-2.0`, `$0`).
 - **Zero Scripts / Zero Hooks:** Never executes shell commands, touches local files, or sends hidden network beacons.
-- **Approval Default:** `approval_gated` · **Susi Lego Bricks:** `budget-ledger`, `item-goal-ledger`, `risk-shield`.
+- **Approval Default:** `approval_gated` · **Built-in Capabilities:** `budget-ledger`, `item-goal-ledger`, `risk-shield`.
 
 ## Role & Instructions
 

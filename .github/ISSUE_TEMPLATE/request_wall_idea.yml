@@ -1,6 +1,6 @@
-name: Request a New Wall Idea
-description: Suggest a free starter Wall or official Marketplace Wall capability
-labels: ["wall-idea"]
+name: Request a New Plugin Idea
+description: Suggest a free starter Plugin or official Marketplace Add-on capability
+labels: ["plugin-idea"]
 body:
   - type: input
     id: domain
@@ -12,6 +12,6 @@ body:
   - type: textarea
     id: details
     attributes:
-      label: What goal should this Wall verify and solve?
+      label: What goal should this Plugin verify and solve?
     validations:
       required: true

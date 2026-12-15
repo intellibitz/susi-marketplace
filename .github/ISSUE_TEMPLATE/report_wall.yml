@@ -1,12 +1,12 @@
-name: Report an Unsafe or Abusive Wall
-description: Flag a community wall for safety review or takedown
+name: Report an Unsafe or Abusive Plugin
+description: Flag a community plugin for safety review or takedown
 labels: ["safety-report"]
 body:
   - type: input
     id: wall_id
     attributes:
-      label: Wall ID
-      placeholder: "community-example-wall"
+      label: Plugin ID
+      placeholder: "community-example-plugin"
     validations:
       required: true
   - type: textarea

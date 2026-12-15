@@ -1,7 +1,7 @@
 {
   "name": "susi-marketplace",
   "version": "1.0.0",
-  "description": "Susi Marketplace Open Free-Wall Registry ($0, Apache-2.0): verified declarative Agent Skills and read-only Marketplace MCP server.",
+  "description": "Susi Marketplace Open Plugin & Skill Registry ($0, Apache-2.0): verified declarative Agent Skills and read-only Marketplace MCP server.",
   "license": "Apache-2.0",
   "homepage": "https://susi.thevar.cc/marketplace",
   "contextFileName": "README.md",
@@ -11,7 +11,7 @@
       "type": "http",
       "httpUrl": "https://licence.thevar.cc/v1/market/mcp",
       "url": "https://licence.thevar.cc/v1/market/mcp",
-      "description": "Public zero-auth read-only Susi Marketplace MCP 2025-11-25 server (Apache-2.0 free walls only)."
+      "description": "Public zero-auth read-only Susi Marketplace MCP 2025-11-25 server (Apache-2.0 free plugins only)."
     }
   }
 }

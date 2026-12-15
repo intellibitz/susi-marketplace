@@ -31,7 +31,7 @@ Plans realistic daily deep-work blocks and scores daily completion without overw
 
 - **Declarative Only:** `allow_code_execution: false` (`susi.user-dsl/v1`, `child_walls: []`, `Apache-2.0`, `$0`).
 - **Zero Scripts / Zero Hooks:** Never executes shell commands, touches local files, or sends hidden network beacons.
-- **Approval Default:** `approval_gated` · **Susi Lego Bricks:** `item-goal-ledger`, `memory-vault`, `roi-value-ledger`.
+- **Approval Default:** `approval_gated` · **Built-in Capabilities:** `item-goal-ledger`, `memory-vault`, `roi-value-ledger`.
 
 ## Role & Instructions
 

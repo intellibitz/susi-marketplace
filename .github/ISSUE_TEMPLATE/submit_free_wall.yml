@@ -1,6 +1,6 @@
-name: Submit a Free Apache-2.0 Community Wall
-description: Submit a declarative susi.user-dsl/v1 Wall for inclusion in Susi Marketplace ($0 free)
-labels: ["community-wall", "review-queue"]
+name: Submit a Free Apache-2.0 Community Plugin
+description: Submit a declarative Automation Recipe (susi.user-dsl/v1) for inclusion in Susi Marketplace ($0 free)
+labels: ["community-plugin", "review-queue"]
 body:
   - type: markdown
     attributes:
@@ -37,5 +37,5 @@ body:
     attributes:
       label: Safety & Open Licence Attestation
       options:
-        - label: I grant an Apache-2.0 licence ($0 free) and confirm this Wall contains zero executable code, zero external tracking URLs, zero secrets, and zero personal PII.
+        - label: I grant an Apache-2.0 licence ($0 free) and confirm this Plugin contains zero executable code, zero external tracking URLs, zero secrets, and zero personal PII.
           required: true

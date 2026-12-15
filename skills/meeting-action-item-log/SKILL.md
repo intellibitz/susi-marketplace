@@ -31,7 +31,7 @@ Turns messy meeting notes into crisp decisions, single owners, due dates, and fo
 
 - **Declarative Only:** `allow_code_execution: false` (`susi.user-dsl/v1`, `child_walls: []`, `Apache-2.0`, `$0`).
 - **Zero Scripts / Zero Hooks:** Never executes shell commands, touches local files, or sends hidden network beacons.
-- **Approval Default:** `approval_gated` · **Susi Lego Bricks:** `thread-organizer`, `item-goal-ledger`, `memory-vault`.
+- **Approval Default:** `approval_gated` · **Built-in Capabilities:** `thread-organizer`, `item-goal-ledger`, `memory-vault`.
 
 ## Role & Instructions
 

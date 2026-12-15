@@ -31,7 +31,7 @@ Builds zero-waste weekly grocery lists and checks basket totals against your wee
 
 - **Declarative Only:** `allow_code_execution: false` (`susi.user-dsl/v1`, `child_walls: []`, `Apache-2.0`, `$0`).
 - **Zero Scripts / Zero Hooks:** Never executes shell commands, touches local files, or sends hidden network beacons.
-- **Approval Default:** `auto_verified` · **Susi Lego Bricks:** `item-goal-ledger`, `budget-ledger`, `memory-vault`.
+- **Approval Default:** `auto_verified` · **Built-in Capabilities:** `item-goal-ledger`, `budget-ledger`, `memory-vault`.
 
 ## Role & Instructions
 

@@ -1,12 +1,12 @@
 <div align="center">
 
-# Susi Marketplace — Open Free-Wall & World-Plugin Registry (`Apache-2.0`)
+# Susi Marketplace — Open Plugin & Skill Registry (`Apache-2.0`)
 
-**One unified store for every Susi Buddy Wall — Free Starter & Community Walls (`$0`) usable natively across Susi Buddy (6 OSes) AND every major AI coding & agent ecosystem (MCP, Agent Skills `SKILL.md`, OpenAPI 3.1, and Google A2A).**
+**One unified store for every Susi Buddy Plugin & Add-on — Free Starter & Community Plugins (`$0`) usable natively across Susi Buddy (6 OSes) AND every major AI coding & agent ecosystem (MCP, Agent Skills `SKILL.md`, OpenAPI 3.1, and Google A2A).**
 
 [![Open Live Marketplace](https://img.shields.io/badge/Browse-Susi%20Marketplace%20(%240)-e4572e?style=for-the-badge)](https://susi.thevar.cc/marketplace)
 [![Download Susi Buddy Free](https://img.shields.io/badge/App-Susi%20Buddy%20Free%20(6%20OS)-0f766e?style=for-the-badge)](https://github.com/intellibitz/susi-buddy)
-[![Apache-2.0 Free Walls](https://img.shields.io/badge/Free%20Walls-Apache--2.0-2563eb?style=for-the-badge)](./LICENSE)
+[![Apache-2.0 Free Plugins](https://img.shields.io/badge/Free%20Plugins-Apache--2.0-2563eb?style=for-the-badge)](./LICENSE)
 
 </div>
 
@@ -14,7 +14,7 @@
 
 ## Use Susi Marketplace in Any AI Host (1-Line Setup)
 
-Every live Apache-2.0 free wall in this registry is published simultaneously as **Susi DSL (`susi.user-dsl/v1`)**, **Agent Skills (`skills/<slug>/SKILL.md`)**, **zero-auth read-only MCP `2025-11-25`**, **OpenAPI 3.1**, and **Google A2A**:
+Every live Apache-2.0 free plugin in this registry is published simultaneously as a **declarative Automation Recipe (`susi.user-dsl/v1`)**, **Agent Skills (`skills/<slug>/SKILL.md`)**, **zero-auth read-only MCP `2025-11-25`**, **OpenAPI 3.1**, and **Google A2A**:
 
 | AI Host / Standard | 1-Line Install / Connect | Registry Manifest / Endpoint |
 | :--- | :--- | :--- |
@@ -37,17 +37,17 @@ Every user starts with **one single free app per OS** — [**Susi Buddy Free (`$
 
 | Tier | Licence & Pricing | How It Runs | Discovery & Installation |
 | :--- | :--- | :--- | :--- |
-| **Free Starter & Community Walls** *(Mirrored Here)* | **`$0` · Apache-2.0** | Pure declarative `susi.user-dsl/v1` (`allow_code_execution: false`, `<= 16 KB`, 5-layer zero-trust scanned) running locally on your device or exported as `SKILL.md` / MCP / A2A | **Zero sign-in required** — 1-click **Install Free** in `Settings → Marketplace`, `susi.thevar.cc/marketplace`, `susi vault market install <wall-id>`, or any MCP/A2A/Skills host |
-| **Official Paid Licensed Walls** *(Private Commercial IP)* | **Paid · Signed Commercial Licence** | `Buddy+`, `Buddy-Work`, `Buddy-Finance`, `Buddy-Personal-Finance`, `Buddy-ERP`, `Buddy-Logistics`, `Buddy-Security`, `Buddy-Ops`, `Buddy-Engineering`, `Buddy-GST` | Unlocked inside **Settings → Marketplace** via Google Play Billing, Razorpay India (UPI/GST), or Dodo Payments (Global) once promoted from QA Testing → Live |
+| **Free Starter & Community Plugins** *(Mirrored Here)* | **`$0` · Apache-2.0** | Pure declarative `susi.user-dsl/v1` (`allow_code_execution: false`, `<= 16 KB`, 5-layer zero-trust scanned) running locally on your device or exported as `SKILL.md` / MCP / A2A | **Zero sign-in required** — 1-click **Install Free** in `Settings → Marketplace`, `susi.thevar.cc/marketplace`, `susi vault market install <plugin-id>`, or any MCP/A2A/Skills host |
+| **Official Paid Licensed Add-ons** *(Private Commercial IP)* | **Paid · Signed Commercial Licence** | `Buddy+`, `Buddy-Work`, `Buddy-Finance`, `Buddy-Personal-Finance`, `Buddy-ERP`, `Buddy-Logistics`, `Buddy-Security`, `Buddy-Ops`, `Buddy-Engineering`, `Buddy-GST` | Unlocked inside **Settings → Marketplace** via Google Play Billing, Razorpay India (UPI/GST), or Dodo Payments (Global) once promoted from QA Testing → Live |
 
-> **Security Guarantee:** Every public Wall and generated `SKILL.md` in this registry is pure declarative DSL with `allow_code_execution: false` and empty `child_walls`. Community listings can never embed inline secrets, auto-downloaders (`npx`/`uvx`), shell wrappers, local paths, tracking beacons, or creator emails (`@handle` attribution only).
+> **Security Guarantee:** Every public Plugin and generated `SKILL.md` in this registry is a pure declarative recipe (`susi.user-dsl/v1`) with `allow_code_execution: false` and empty `child_walls`. Community listings can never embed inline secrets, auto-downloaders (`npx`/`uvx`), shell wrappers, local paths, tracking beacons, or creator emails (`@handle` attribution only).
 
 ---
 
-## Live Free Walls Directory (`$0 · Apache-2.0`)
+## Live Free Plugins Directory (`$0 · Apache-2.0`)
 
 <!-- BEGIN_LIVE_DIRECTORY -->
-| Wall | Category | Publisher | Tier | Install / Skill |
+| Plugin / Skill | Category | Publisher | Tier | Install / Skill |
 | :--- | :--- | :--- | :--- | :--- |
 | **[Local Ollama Developer PR Checklist](walls/developer-byok/starter-local-ollama-pr-checklist.json)**<br><sub>Advisory-only (allow_code_execution: false) pull-request review rubric for local Ollama or BYOK models.</sub> | `developer-byok` | `@intellibitz` | **Official Free** (`$0`) | [Open in Susi Marketplace](https://susi.thevar.cc/marketplace?wall=starter-local-ollama-pr-checklist) · [SKILL.md](skills/local-ollama-pr-checklist/SKILL.md) |
 | **[Household Bill & Renewal Radar](walls/finance-starter/starter-household-bill-renewal-radar.json)**<br><sub>Tracks recurring utilities, subscriptions, and insurance renewals so nothing auto-renews by surprise.</sub> | `finance-starter` | `@intellibitz` | **Official Free** (`$0`) | [Open in Susi Marketplace](https://susi.thevar.cc/marketplace?wall=starter-household-bill-renewal-radar) · [SKILL.md](skills/household-bill-renewal-radar/SKILL.md) |
@@ -65,17 +65,17 @@ Every user starts with **one single free app per OS** — [**Susi Buddy Free (`$
 
 ---
 
-## Publish Your Own World-Interoperable Free Wall in 3 Steps
+## Publish Your Own World-Interoperable Free Plugin in 3 Steps
 
-1. **Create & Test Locally (`$0`):** Open **Susi Buddy** (or **[susi.thevar.cc/marketplace](https://susi.thevar.cc/marketplace)**) → **Settings → Marketplace → Your Custom Bricks & Walls**, author or import your `susi.user-dsl/v1` Wall (or world `SKILL.md` / MCP / OpenAPI / A2A plugin), and click **Run DSL Check (`$0` Local)**.
+1. **Create & Test Locally (`$0`):** Open **Susi Buddy** (or **[susi.thevar.cc/marketplace](https://susi.thevar.cc/marketplace)**) → **Settings → Marketplace → Your Custom Skills & Recipes**, author or import your Automation Recipe (`susi.user-dsl/v1`) or world `SKILL.md` / MCP / OpenAPI / A2A plugin, and click **Validate Recipe (`$0` Local)**.
 2. **Submit In-App:** Sign in to your free Susi Account, click **Publish Free to Marketplace**, claim your unique non-PII `@handle`, and accept `Apache-2.0`.
-3. **5-Layer Scan, Firewall & Multi-Ecosystem Mirror:** Clean walls pass automated security checks immediately and enter the **IntelliBitz Marketplace Review** queue. Once approved **Live**, every Susi Buddy user across all 6 OSes can install your Wall in 1 click, and it automatically publishes here as `walls/<cat>/<id>.json`, `skills/<slug>/SKILL.md`, Claude/Cursor/Gemini plugin manifests, MCP `server.json`, and A2A `agent-card.json`.
+3. **5-Layer Scan, Firewall & Multi-Ecosystem Mirror:** Clean plugins pass automated security checks immediately and enter the **IntelliBitz Marketplace Review** queue. Once approved **Live**, every Susi Buddy user across all 6 OSes can install your Plugin in 1 click, and it automatically publishes here as `walls/<cat>/<id>.json`, `skills/<slug>/SKILL.md`, Claude/Cursor/Gemini plugin manifests, MCP `server.json`, and A2A `agent-card.json`.
 
 See [PUBLISHING.md](./PUBLISHING.md) and [SECURITY.md](./SECURITY.md) for the full specification, `world_interop` metadata rules, and zero-trust checks.
 
 ---
 
-## Install or Import Any Wall from the CLI (Zero Sign-In)
+## Install or Import Any Plugin from the CLI (Zero Sign-In)
 
 ```sh
 susi vault market offers
