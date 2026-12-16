@@ -3,6 +3,7 @@
   "description": "Zero-auth read-only A2A agent for discovering, inspecting, and deterministically evaluating Apache-2.0 free Susi Buddy plugins (allow_code_execution: false).",
   "version": "1.0.0",
   "protocolVersion": "0.3.0",
+  "preferredTransport": "JSONRPC",
   "url": "https://licence.thevar.cc/v1/market/a2a",
   "provider": {
     "organization": "IntelliBitz",
@@ -12,7 +13,8 @@
   "supportedInterfaces": [
     {
       "url": "https://licence.thevar.cc/v1/market/a2a",
-      "protocolBinding": "JSONRPC"
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "0.3.0"
     }
   ],
   "capabilities": {
@@ -20,13 +22,18 @@
     "pushNotifications": false,
     "stateTransitionHistory": false
   },
+  "authentication": {
+    "schemes": []
+  },
+  "securitySchemes": {},
   "defaultInputModes": [
     "text/plain",
     "application/json"
   ],
   "defaultOutputModes": [
-    "text/plain",
-    "application/json"
+    "application/json",
+    "text/markdown",
+    "text/plain"
   ],
   "skills": [
     {

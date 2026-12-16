@@ -14,12 +14,20 @@
     {
       "type": "streamable-http",
       "url": "https://licence.thevar.cc/v1/market/mcp",
-      "description": "Public zero-auth read-only Susi Marketplace MCP 2025-11-25 server (Apache-2.0 free plugins only)."
+      "description": "Public zero-auth read-only Susi Marketplace MCP 2025-11-25 server (Apache-2.0 free plugins only).",
+      "auth": {
+        "type": "none"
+      }
     },
     {
       "type": "streamable-http",
       "url": "https://licence.thevar.cc/v1/mcp",
-      "description": "OAuth 2.1 authenticated Susi Buddy Personal Capsule & Marketplace MCP 2025-11-25 server."
+      "description": "OAuth 2.1 authenticated Susi Buddy Personal Capsule & Marketplace MCP 2025-11-25 server.",
+      "auth": {
+        "type": "oauth2",
+        "authorizationServer": "https://licence.thevar.cc/.well-known/oauth-authorization-server",
+        "resourceMetadata": "https://licence.thevar.cc/.well-known/oauth-protected-resource"
+      }
     }
   ]
 }

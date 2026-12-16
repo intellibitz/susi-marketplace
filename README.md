@@ -80,7 +80,7 @@ See [PUBLISHING.md](./PUBLISHING.md) and [SECURITY.md](./SECURITY.md) for the fu
 ```sh
 susi vault market offers
 susi vault market install starter-daily-focus-habit-coach
-susi vault market export starter-daily-focus-habit-coach --format skill-md
+susi vault market export starter-daily-focus-habit-coach --format skill_md
 ```
 
 ## Related Repositories
