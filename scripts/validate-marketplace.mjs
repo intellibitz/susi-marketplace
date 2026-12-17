@@ -1002,8 +1002,8 @@ export function validateServerJson(obj, label = "server.json") {
     errs.push(`${label}: invalid MCP Registry server name '${obj.name}'`);
   }
   if (!SEMVER_RE.test(String(obj.version || ""))) errs.push(`${label}: invalid semver version '${obj.version}'`);
-  if (typeof obj.description !== "string" || obj.description.trim().length < 10) {
-    errs.push(`${label}: description must be >= 10 characters`);
+  if (typeof obj.description !== "string" || obj.description.trim().length < 10 || obj.description.length > 100) {
+    errs.push(`${label}: description must be 10..100 characters (got ${typeof obj.description === "string" ? obj.description.length : 0})`);
   }
   if (obj.license !== "Apache-2.0") errs.push(`${label}: license must be Apache-2.0`);
   if (obj.websiteUrl !== undefined) errs.push(...validateStrictPublicHttpsUrl(obj.websiteUrl, `${label}.websiteUrl`));
@@ -1021,6 +1021,17 @@ export function validateServerJson(obj, label = "server.json") {
       }
       if (typeof r.type !== "string" || !r.type.trim()) errs.push(`${label}.remotes[${i}]: missing type`);
       errs.push(...validateStrictPublicHttpsUrl(r.url, `${label}.remotes[${i}].url`));
+      if (r.auth !== undefined) {
+        if (!isPlainObject(r.auth)) {
+          errs.push(`${label}.remotes[${i}].auth: must be an object`);
+        } else if (r.auth.type === "oauth2") {
+          errs.push(...validateStrictPublicHttpsUrl(r.auth.authorizationServerUrl, `${label}.remotes[${i}].auth.authorizationServerUrl`));
+          errs.push(...validateStrictPublicHttpsUrl(r.auth.resourceMetadataUrl, `${label}.remotes[${i}].auth.resourceMetadataUrl`));
+          if (!Array.isArray(r.auth.scopes) || r.auth.scopes.length === 0) {
+            errs.push(`${label}.remotes[${i}].auth.scopes: must be a non-empty array`);
+          }
+        }
+      }
     }
   }
   if (Array.isArray(obj.packages)) {
@@ -1050,6 +1061,10 @@ export function validateAgentCardJson(obj, label = "agent-card.json", { expected
   if (typeof obj.name !== "string" || obj.name.trim().length < 3) errs.push(`${label}: missing name`);
   if (typeof obj.description !== "string" || obj.description.trim().length < 10) errs.push(`${label}: missing description`);
   if (!SEMVER_RE.test(String(obj.version || ""))) errs.push(`${label}: invalid semver version '${obj.version}'`);
+  if (obj.protocolVersion !== "0.3.0") errs.push(`${label}: protocolVersion must be "0.3.0"`);
+  if (typeof obj.preferredTransport !== "string" || !obj.preferredTransport.trim()) {
+    errs.push(`${label}: missing preferredTransport`);
+  }
   errs.push(...validateStrictPublicHttpsUrl(obj.url, `${label}.url`));
   if (obj.documentationUrl !== undefined) {
     errs.push(...validateStrictPublicHttpsUrl(obj.documentationUrl, `${label}.documentationUrl`));
@@ -1057,12 +1072,27 @@ export function validateAgentCardJson(obj, label = "agent-card.json", { expected
   if (isPlainObject(obj.provider) && obj.provider.url !== undefined) {
     errs.push(...validateStrictPublicHttpsUrl(obj.provider.url, `${label}.provider.url`));
   }
-  if (Array.isArray(obj.supportedInterfaces)) {
+  if (!Array.isArray(obj.supportedInterfaces) || obj.supportedInterfaces.length === 0) {
+    errs.push(`${label}: supportedInterfaces must be a non-empty array`);
+  } else {
     for (let i = 0; i < obj.supportedInterfaces.length; i += 1) {
-      errs.push(...validateStrictPublicHttpsUrl(obj.supportedInterfaces[i]?.url, `${label}.supportedInterfaces[${i}].url`));
+      const iface = obj.supportedInterfaces[i];
+      errs.push(...validateStrictPublicHttpsUrl(iface?.url, `${label}.supportedInterfaces[${i}].url`));
+      if (typeof iface?.protocolBinding !== "string" || !iface.protocolBinding.trim()) {
+        errs.push(`${label}.supportedInterfaces[${i}]: missing protocolBinding`);
+      }
+      if (iface?.protocolVersion !== "0.3.0") {
+        errs.push(`${label}.supportedInterfaces[${i}]: protocolVersion must be "0.3.0"`);
+      }
     }
   }
   if (!isPlainObject(obj.capabilities)) errs.push(`${label}: missing capabilities object`);
+  if (!isPlainObject(obj.authentication) || !Array.isArray(obj.authentication.schemes)) {
+    errs.push(`${label}: missing authentication.schemes array`);
+  }
+  if (!isPlainObject(obj.securitySchemes)) {
+    errs.push(`${label}: missing securitySchemes object`);
+  }
   if (!Array.isArray(obj.defaultInputModes) || obj.defaultInputModes.length === 0) {
     errs.push(`${label}: defaultInputModes must be non-empty array`);
   }
@@ -1083,6 +1113,12 @@ export function validateAgentCardJson(obj, label = "agent-card.json", { expected
     seenSkillIds.add(sid);
     if (typeof s?.name !== "string" || s.name.trim().length < 3) errs.push(`${label}.skills[${i}]: missing name`);
     if (typeof s?.description !== "string" || s.description.trim().length < 10) errs.push(`${label}.skills[${i}]: missing description`);
+    if (!Array.isArray(s?.inputModes) || s.inputModes.length === 0) {
+      errs.push(`${label}.skills[${i}]: inputModes must be non-empty array`);
+    }
+    if (!Array.isArray(s?.outputModes) || s.outputModes.length === 0) {
+      errs.push(`${label}.skills[${i}]: outputModes must be non-empty array`);
+    }
   }
   if (expectedWallIds) {
     for (const id of expectedWallIds) {
@@ -1317,27 +1353,97 @@ function runSelfTests() {
     "mcp_json_private_ip_blocked",
     validateMcpJson({ mcpServers: { bad: { type: "http", url: "https://169.254.169.254/mcp" } } }, "mcp_json_private_ip_blocked"),
   );
+  const validAgentCard = {
+    name: "Susi Marketplace",
+    description: "Zero-auth read-only A2A agent for discovering, inspecting, and evaluating Apache-2.0 free plugins.",
+    version: "3.18.53",
+    protocolVersion: "0.3.0",
+    preferredTransport: "JSONRPC",
+    url: "https://licence.thevar.cc/v1/market/a2a",
+    supportedInterfaces: [
+      {
+        url: "https://licence.thevar.cc/v1/market/a2a",
+        protocolBinding: "JSONRPC",
+        protocolVersion: "0.3.0",
+      },
+    ],
+    capabilities: { streaming: false, pushNotifications: false, stateTransitionHistory: false },
+    authentication: { schemes: [] },
+    securitySchemes: {},
+    defaultInputModes: ["text/plain", "application/json"],
+    defaultOutputModes: ["application/json", "text/markdown", "text/plain"],
+    skills: [
+      {
+        id: "community-clean-sample",
+        name: "Clean Sample",
+        description: "Sample skill description for A2A 0.3.0 validation.",
+        inputModes: ["text/plain", "application/json"],
+        outputModes: ["application/json", "text/markdown", "text/plain"],
+      },
+    ],
+  };
+  assertPass("positive_agent_card_0_3_0", validateAgentCardJson(validAgentCard, "positive_agent_card_0_3_0"));
+
+  const validServerJson = {
+    $schema: "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    name: "cc.thevar.susi/marketplace",
+    description: "Zero-auth Susi Marketplace MCP (Apache-2.0 free plugins) & OAuth 2.1 Susi Buddy Personal MCP.",
+    version: "3.18.53",
+    license: "Apache-2.0",
+    remotes: [
+      { type: "streamable-http", url: "https://licence.thevar.cc/v1/market/mcp", auth: { type: "none" } },
+      {
+        type: "streamable-http",
+        url: "https://licence.thevar.cc/v1/mcp",
+        auth: {
+          type: "oauth2",
+          authorizationServerUrl: "https://licence.thevar.cc/.well-known/oauth-authorization-server",
+          resourceMetadataUrl: "https://licence.thevar.cc/.well-known/oauth-protected-resource",
+          scopes: ["buddy:read", "buddy:write"],
+        },
+      },
+    ],
+  };
+  assertPass("positive_server_json", validateServerJson(validServerJson, "positive_server_json"));
+
   assertFail(
     "agent_card_insecure_http",
     validateAgentCardJson({
-      name: "Bad Agent",
-      description: "Insecure http endpoint test agent card.",
-      version: "1.0.0",
+      ...clone(validAgentCard),
       url: "http://licence.thevar.cc/v1/market/a2a",
-      capabilities: {},
-      defaultInputModes: ["text/plain"],
-      defaultOutputModes: ["text/plain"],
-      skills: [{ id: "community-clean-sample", name: "Sample", description: "Sample skill description here." }],
     }, "agent_card_insecure_http"),
+  );
+  assertFail(
+    "agent_card_missing_protocol_version",
+    validateAgentCardJson((() => { const x = clone(validAgentCard); delete x.protocolVersion; return x; })(), "agent_card_missing_protocol_version"),
+  );
+  assertFail(
+    "agent_card_missing_preferred_transport",
+    validateAgentCardJson((() => { const x = clone(validAgentCard); delete x.preferredTransport; return x; })(), "agent_card_missing_preferred_transport"),
+  );
+  assertFail(
+    "agent_card_bad_interface_protocol_version",
+    validateAgentCardJson((() => { const x = clone(validAgentCard); x.supportedInterfaces[0].protocolVersion = "0.2.0"; return x; })(), "agent_card_bad_interface_protocol_version"),
+  );
+  assertFail(
+    "agent_card_missing_skill_modes",
+    validateAgentCardJson((() => { const x = clone(validAgentCard); delete x.skills[0].outputModes; return x; })(), "agent_card_missing_skill_modes"),
+  );
+  assertFail(
+    "server_json_description_too_long",
+    validateServerJson({
+      ...clone(validServerJson),
+      description: "A".repeat(101),
+    }, "server_json_description_too_long"),
+  );
+  assertFail(
+    "server_json_oauth_missing_urls",
+    validateServerJson((() => { const x = clone(validServerJson); delete x.remotes[1].auth.authorizationServerUrl; return x; })(), "server_json_oauth_missing_urls"),
   );
   assertFail(
     "server_json_inline_secret",
     validateServerJson({
-      name: "cc.thevar.susi/bad",
-      description: "Server json with inline secret env value.",
-      version: "1.0.0",
-      license: "Apache-2.0",
-      remotes: [{ type: "streamable-http", url: "https://licence.thevar.cc/v1/market/mcp" }],
+      ...clone(validServerJson),
       packages: [{ environmentVariables: [{ name: "API_TOKEN", value: fakeAntSecret, isSecret: true }] }],
     }, "server_json_inline_secret"),
   );
