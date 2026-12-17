@@ -26,7 +26,7 @@
       "tier": "official_free",
       "category": "developer-byok",
       "title": "Local Ollama Developer PR Checklist",
-      "summary": "Advisory-only (allow_code_execution: false) pull-request review rubric for local Ollama or BYOK models.",
+      "summary": "Advisory-only pull-request review rubric for local Ollama or your own AI keys.",
       "domain": "Developer Advisory",
       "publisher_handle": "intellibitz",
       "license": "Apache-2.0",

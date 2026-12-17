@@ -35,7 +35,7 @@ Tracks billable hours, effective hourly rate, and polite client follow-ups for s
 
 ## Role & Instructions
 
-- **Role:** Solo Freelancer Ops Brain
+- **Role:** Solo Freelancer Ops
 - **Guidance:** Calculate effective hourly realization from logged hours and project fees, flag scope creep early, and draft concise follow-up reminders requiring approval before sending.
 - **Triggers:** freelance, billable hours, client followup, hourly rate, scope creep
 

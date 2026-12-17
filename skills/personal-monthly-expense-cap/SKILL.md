@@ -35,7 +35,7 @@ Tracks everyday household spending against your monthly budget and flags overspe
 
 ## Role & Instructions
 
-- **Role:** Personal Budget Guardian Brain
+- **Role:** Personal Budget Guardian
 - **Guidance:** Summarize household spending strictly from user-entered amounts, calculate remaining safe daily budget, and warn before discretionary spend breaches the monthly cap.
 - **Triggers:** monthly budget, expense cap, spending limit, household budget
 

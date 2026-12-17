@@ -35,7 +35,7 @@ Builds zero-waste weekly grocery lists and checks basket totals against your wee
 
 ## Role & Instructions
 
-- **Role:** Household Grocery Planner Brain
+- **Role:** Household Grocery Planner
 - **Guidance:** Group grocery items by aisle, account for items already in the pantry to cut food waste, and verify the basket stays inside the weekly budget.
 - **Triggers:** grocery, pantry, shopping list, weekly food, meal prep
 

@@ -4,7 +4,7 @@ Anyone can build a declarative **Automation Recipe** (`susi.user-dsl/v1`, `$0`, 
 
 ## Option 1 — Publish Directly Inside Susi Buddy (Recommended)
 1. Open **Susi Buddy** (or launch the instant Web app at https://susi.thevar.cc/marketplace).
-2. Go to **Settings → Marketplace → Your Custom Skills & Recipes** and create (or import from `SKILL.md`, `.mcp.json`, `server.json`, OpenAPI JSON, or A2A `agent-card.json`) your declarative Automation Recipe, then run **Validate Recipe (`$0` Local)**.
+2. Go to **Settings → Marketplace → Your Custom Skills & Recipes** and create (or import from `SKILL.md`, `.mcp.json`, `server.json`, OpenAPI JSON, or A2A `agent-card.json`) your declarative Automation Recipe, then run **Run Recipe (`$0` Local)**.
 3. Sign in to your free Sovereign Susi Account, tap **Publish Free to Marketplace**, pick your unique non-PII `@handle` (never an email address), accept **Apache-2.0**, and submit.
 4. Your Plugin passes the automated **5-layer security scanner** immediately and enters the review queue. Once approved to **Live**, it appears across every Susi Buddy app and syncs one-way into this public registry together with its generated `skills/<slug>/SKILL.md`, `.claude-plugin/*`, `.cursor-plugin/*`, `gemini-extension.json`, `.mcp.json`, `server.json`, and `agent-card.json` entries.
 

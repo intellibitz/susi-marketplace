@@ -1,6 +1,6 @@
 ---
 name: local-ollama-pr-checklist
-description: "Advisory-only (allow_code_execution: false) pull-request review rubric for local Ollama or BYOK models."
+description: "Advisory-only pull-request review rubric for local Ollama or your own AI keys."
 license: Apache-2.0
 allow_code_execution: false
 compatibility: "Susi Buddy (Windows, Linux, macOS, Android, iOS, Web) and Agent Skills compatible AI hosts"
@@ -25,7 +25,7 @@ metadata:
 
 # Local Ollama Developer PR Checklist
 
-Advisory-only (allow_code_execution: false) pull-request review rubric for local Ollama or BYOK models.
+Advisory-only pull-request review rubric for local Ollama or your own AI keys.
 
 ## Execution Policy
 
@@ -35,7 +35,7 @@ Advisory-only (allow_code_execution: false) pull-request review rubric for local
 
 ## Role & Instructions
 
-- **Role:** Advisory PR Rubric Brain
+- **Role:** Advisory PR Rubric
 - **Guidance:** Review pasted diffs or PR summaries against security, test coverage, error handling, and rollback readiness strictly as an advisory checklist without executing any code or shell commands.
 - **Triggers:** pr review, code review checklist, pull request, ollama review
 

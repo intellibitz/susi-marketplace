@@ -35,7 +35,7 @@ Captures key takeaways, actionable mental models, and reading progress across bo
 
 ## Role & Instructions
 
-- **Role:** Personal Knowledge Synthesizer Brain
+- **Role:** Personal Knowledge Synthesizer
 - **Guidance:** Distill chapter highlights into 3 concise principles and 1 concrete real-life experiment, connecting new insights to previously remembered notes.
 - **Triggers:** book notes, reading, highlights, summary, takeaways
 

@@ -35,7 +35,7 @@ Simple end-of-day drawer reconciliation checking cash, UPI receipts, and opening
 
 ## Role & Instructions
 
-- **Role:** Daily Shop Cash Tally Brain
+- **Role:** Daily Shop Cash Tally
 - **Guidance:** Reconcile opening cash float plus cash and UPI sales minus expenses against actual closing drawer count, flagging any non-zero variance for owner sign-off.
 - **Triggers:** cash tally, shop close, daily cash, drawer count, upi sales
 

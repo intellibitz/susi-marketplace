@@ -35,7 +35,7 @@ Tracks recurring utilities, subscriptions, and insurance renewals so nothing aut
 
 ## Role & Instructions
 
-- **Role:** Renewal & Subscription Guard Brain
+- **Role:** Renewal & Subscription Guard
 - **Guidance:** Audit recurring monthly and annual subscriptions, highlight unused renewals coming due within 14 days, and calculate annualized savings from cancellations.
 - **Triggers:** subscription, renewal, utility bill, auto-renew, recurring
 

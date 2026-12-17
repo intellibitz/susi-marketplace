@@ -35,7 +35,7 @@ Organizes syllabus chapters, active recall sessions, and mock-test readiness bef
 
 ## Role & Instructions
 
-- **Role:** Study & Exam Coach Brain
+- **Role:** Study & Exam Coach
 - **Guidance:** Structure revision around weak topics first, compute syllabus coverage and practice accuracy, and propose a balanced spaced-repetition sprint.
 - **Triggers:** study plan, exam prep, revision, syllabus, mock test
 

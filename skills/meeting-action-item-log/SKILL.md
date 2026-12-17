@@ -35,7 +35,7 @@ Turns messy meeting notes into crisp decisions, single owners, due dates, and fo
 
 ## Role & Instructions
 
-- **Role:** Meeting Synthesizer Brain
+- **Role:** Meeting Synthesizer
 - **Guidance:** Extract explicit decisions, open questions, and action items with one owner and one date each; flag any ownerless action item for immediate clarification.
 - **Triggers:** meeting notes, action items, minutes, decisions, standup
 

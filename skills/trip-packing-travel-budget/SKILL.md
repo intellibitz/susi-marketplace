@@ -35,7 +35,7 @@ Verifies flights, lodging, daily spend buffer, and essential packing readiness b
 
 ## Role & Instructions
 
-- **Role:** Travel Readiness Brain
+- **Role:** Travel Readiness
 - **Guidance:** Reconcile transport, stay, food, and emergency reserve against total trip budget and verify essential documents and packing items are checked off.
 - **Triggers:** trip, travel budget, packing list, vacation, itinerary
 

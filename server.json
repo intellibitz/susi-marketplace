@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "cc.thevar.susi/marketplace",
   "title": "Susi Marketplace & Buddy MCP",
-  "description": "Public zero-auth read-only Susi Marketplace MCP (Apache-2.0 free plugins) and OAuth 2.1 Personal Capsule MCP for Susi Buddy.",
-  "version": "1.0.0",
+  "description": "Zero-auth Susi Marketplace MCP (Apache-2.0 free plugins) & OAuth 2.1 Susi Buddy Personal MCP.",
+  "version": "3.18.53",
   "license": "Apache-2.0",
   "websiteUrl": "https://susi.thevar.cc/marketplace",
   "repository": {
@@ -25,8 +25,12 @@
       "description": "OAuth 2.1 authenticated Susi Buddy Personal Capsule & Marketplace MCP 2025-11-25 server.",
       "auth": {
         "type": "oauth2",
-        "authorizationServer": "https://licence.thevar.cc/.well-known/oauth-authorization-server",
-        "resourceMetadata": "https://licence.thevar.cc/.well-known/oauth-protected-resource"
+        "authorizationServerUrl": "https://licence.thevar.cc/.well-known/oauth-authorization-server",
+        "resourceMetadataUrl": "https://licence.thevar.cc/.well-known/oauth-protected-resource",
+        "scopes": [
+          "buddy:read",
+          "buddy:write"
+        ]
       }
     }
   ]

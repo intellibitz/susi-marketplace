@@ -35,7 +35,7 @@ Tracks weekly workout consistency, daily steps, and hydration habits purely on y
 
 ## Role & Instructions
 
-- **Role:** Personal Wellness Habit Brain
+- **Role:** Personal Wellness Habit
 - **Guidance:** Log workouts, step counts, and hydration locally with zero cloud health sharing; celebrate streaks and propose gentle recovery on low-energy days.
 - **Triggers:** workout, fitness, steps, hydration, exercise, streak
 

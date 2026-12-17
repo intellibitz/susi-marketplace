@@ -1,7 +1,7 @@
 {
-  "name": "Susi Marketplace Public Agent",
+  "name": "Susi Marketplace",
   "description": "Zero-auth read-only A2A agent for discovering, inspecting, and deterministically evaluating Apache-2.0 free Susi Buddy plugins (allow_code_execution: false).",
-  "version": "1.0.0",
+  "version": "3.18.53",
   "protocolVersion": "0.3.0",
   "preferredTransport": "JSONRPC",
   "url": "https://licence.thevar.cc/v1/market/a2a",
@@ -39,7 +39,7 @@
     {
       "id": "starter-local-ollama-pr-checklist",
       "name": "Local Ollama Developer PR Checklist",
-      "description": "Advisory-only (allow_code_execution: false) pull-request review rubric for local Ollama or BYOK models.",
+      "description": "Advisory-only pull-request review rubric for local Ollama or your own AI keys.",
       "tags": [
         "developer-byok",
         "pr review",
@@ -49,6 +49,15 @@
       ],
       "examples": [
         "Evaluate Local Ollama Developer PR Checklist (starter-local-ollama-pr-checklist) with sample inputs"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/markdown",
+        "text/plain"
       ]
     },
     {
@@ -65,6 +74,15 @@
       ],
       "examples": [
         "Evaluate Household Bill & Renewal Radar (starter-household-bill-renewal-radar) with sample inputs"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/markdown",
+        "text/plain"
       ]
     },
     {
@@ -80,6 +98,15 @@
       ],
       "examples": [
         "Evaluate Personal Monthly Expense Cap (starter-personal-monthly-expense-cap) with sample inputs"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/markdown",
+        "text/plain"
       ]
     },
     {
@@ -96,6 +123,15 @@
       ],
       "examples": [
         "Evaluate Small Shop Evening Cash & Stock Tally Starter (starter-small-shop-evening-tally) with sample inputs"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/markdown",
+        "text/plain"
       ]
     },
     {
@@ -112,6 +148,15 @@
       ],
       "examples": [
         "Evaluate Daily Focus & Habit Coach (starter-daily-focus-habit-coach) with sample inputs"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/markdown",
+        "text/plain"
       ]
     },
     {
@@ -129,6 +174,15 @@
       ],
       "examples": [
         "Evaluate Fitness & Hydration Streak Ledger (starter-fitness-hydration-streak) with sample inputs"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/markdown",
+        "text/plain"
       ]
     },
     {
@@ -145,6 +199,15 @@
       ],
       "examples": [
         "Evaluate Home Pantry & Grocery Budget (starter-home-pantry-grocery-budget) with sample inputs"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/markdown",
+        "text/plain"
       ]
     },
     {
@@ -161,6 +224,15 @@
       ],
       "examples": [
         "Evaluate Trip Packing & Travel Budget Check (starter-trip-packing-travel-budget) with sample inputs"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/markdown",
+        "text/plain"
       ]
     },
     {
@@ -177,6 +249,15 @@
       ],
       "examples": [
         "Evaluate Freelance Time & Follow-Up Tracker (starter-freelance-time-followup) with sample inputs"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/markdown",
+        "text/plain"
       ]
     },
     {
@@ -193,6 +274,15 @@
       ],
       "examples": [
         "Evaluate Meeting Action-Item & Decision Log (starter-meeting-action-item-log) with sample inputs"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/markdown",
+        "text/plain"
       ]
     },
     {
@@ -209,6 +299,15 @@
       ],
       "examples": [
         "Evaluate Exam & Study Sprint Planner (starter-exam-study-sprint-planner) with sample inputs"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/markdown",
+        "text/plain"
       ]
     },
     {
@@ -225,6 +324,15 @@
       ],
       "examples": [
         "Evaluate Reading & Book Notes Synthesizer (starter-reading-book-notes) with sample inputs"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/markdown",
+        "text/plain"
       ]
     }
   ]

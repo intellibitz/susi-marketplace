@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Susi Marketplace Open Plugin & Skill Registry ($0, Apache-2.0): verified declarative Agent Skills and read-only MCP/A2A endpoints.",
-    "version": "1.0.0",
+    "version": "3.18.53",
     "homepage": "https://susi.thevar.cc/marketplace",
     "mcp_endpoint": "https://licence.thevar.cc/v1/market/mcp",
     "a2a_agent_card": "https://susi.thevar.cc/.well-known/agent-card.json"
@@ -15,7 +15,7 @@
     {
       "name": "susi-marketplace",
       "description": "Full Susi Marketplace verified Apache-2.0 free Agent Skills bundle and public zero-auth read-only Marketplace MCP server.",
-      "version": "1.0.0",
+      "version": "3.18.53",
       "source": "./",
       "category": "productivity",
       "license": "Apache-2.0",
@@ -25,7 +25,7 @@
     },
     {
       "name": "local-ollama-pr-checklist",
-      "description": "Advisory-only (allow_code_execution: false) pull-request review rubric for local Ollama or BYOK models.",
+      "description": "Advisory-only pull-request review rubric for local Ollama or your own AI keys.",
       "version": "1.0.0",
       "source": "./",
       "category": "developer-byok",
