@@ -7,6 +7,7 @@
 [![Open Live Marketplace](https://img.shields.io/badge/Browse-Susi%20Marketplace%20(%240)-e4572e?style=for-the-badge)](https://susi.thevar.cc/marketplace)
 [![Download Susi Buddy Free](https://img.shields.io/badge/App-Susi%20Buddy%20Free%20(6%20OS)-0f766e?style=for-the-badge)](https://github.com/intellibitz/susi-buddy)
 [![Apache-2.0 Free Plugins](https://img.shields.io/badge/Free%20Plugins-Apache--2.0-2563eb?style=for-the-badge)](./LICENSE)
+[![M8ven Score](https://m8ven.ai/badge/mcp/intellibitz-susi-marketplace-zqeeev?v=9c15387b08baabfbb6c4e677c449f997)](https://m8ven.ai/mcp/intellibitz-susi-marketplace-zqeeev?s=readme)
 
 </div>
 
