@@ -3,7 +3,7 @@
   "name": "cc.thevar.susi/marketplace",
   "title": "Susi Marketplace & Buddy MCP",
   "description": "Zero-auth Susi Marketplace MCP (Apache-2.0 free plugins) & OAuth 2.1 Susi Buddy Personal MCP.",
-  "version": "3.18.53",
+  "version": "3.18.63",
   "license": "Apache-2.0",
   "websiteUrl": "https://susi.thevar.cc/marketplace",
   "repository": {
