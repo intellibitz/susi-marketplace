@@ -11,6 +11,35 @@
 
 </div>
 
+> **Free Open Registry, Private Commercial Runtime:**
+> - Everything in this repository — the `susi.user-dsl/v1` schema, all 12 starter recipes, generated `SKILL.md` / MCP / A2A manifests, and the **`susi-recipe-kit`** CLI — is **`$0` Apache-2.0**.
+> - The **Susi Buddy** native runtime and commercial paid Add-ons (`Buddy+`, `Buddy-Work`, and domain Add-ons — held privately in QA testing) are **proprietary commercial software** maintained by **Saradha Automobiles (division IntelliBitz)** and never live in public repositories.
+> - **Official Mirror Notice:** If you are viewing this repository on **GitLab** (`gitlab.com/intellibitz/susi-marketplace`), GitLab is an official commit mirror. Use **[susi.thevar.cc/marketplace](https://susi.thevar.cc/marketplace)**, **GitHub**, or `https://licence.thevar.cc/v1/market/mcp` for live installs and community submissions.
+
+---
+
+## Susi Recipe Kit CLI (`susi-recipe-kit` · Apache-2.0 · Zero Dependencies)
+
+Author, validate, lint, and export declarative Susi Automation Recipes (`susi.user-dsl/v1`, `allow_code_execution: false`) locally with Node.js 18+ and zero third-party dependencies:
+
+```sh
+# 1. Scaffold a new Apache-2.0 starter recipe
+node bin/susi-recipe-kit.mjs init my-weekly-savings-check --title "Weekly Savings Check" --category finance-starter
+
+# 2. Run the 5-layer zero-trust validator (single file or entire catalog)
+node bin/susi-recipe-kit.mjs validate walls/personal/starter-daily-focus-habit-coach.json
+node bin/susi-recipe-kit.mjs validate
+
+# 3. Lint & dry-run formulas/rules deterministically against sample_inputs
+node bin/susi-recipe-kit.mjs lint walls/personal/starter-daily-focus-habit-coach.json
+
+# 4. Export as an Agent Skills SKILL.md or MCP tool/server definition
+node bin/susi-recipe-kit.mjs export-skill walls/personal/starter-daily-focus-habit-coach.json
+node bin/susi-recipe-kit.mjs export-mcp walls/personal/starter-daily-focus-habit-coach.json
+```
+
+Run `npm test` (or `node scripts/validate-marketplace.mjs --self-test && node --test tests/recipe-kit.test.mjs`) to verify the full 5-layer validator and CLI test suite locally.
+
 ---
 
 ## Use Susi Marketplace in Any AI Host (1-Line Setup)

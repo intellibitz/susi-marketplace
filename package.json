@@ -1,0 +1,41 @@
+{
+  "name": "susi-recipe-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency Apache-2.0 CLI to scaffold, validate, lint, and export Susi declarative Automation Recipes (susi.user-dsl/v1) to Agent Skills (SKILL.md) and MCP tool schemas.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "susi-recipe-kit": "./bin/susi-recipe-kit.mjs"
+  },
+  "files": [
+    "bin/",
+    "scripts/validate-marketplace.mjs",
+    "schema/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "validate": "node scripts/validate-marketplace.mjs",
+    "test": "node scripts/validate-marketplace.mjs --self-test && node --test tests/recipe-kit.test.mjs"
+  },
+  "keywords": [
+    "susi",
+    "susi-buddy",
+    "agent-skills",
+    "mcp",
+    "a2a",
+    "automation-recipes",
+    "declarative-ai"
+  ],
+  "homepage": "https://susi.thevar.cc/marketplace",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/intellibitz/susi-marketplace.git"
+  },
+  "bugs": {
+    "url": "https://github.com/intellibitz/susi-marketplace/issues"
+  }
+}
