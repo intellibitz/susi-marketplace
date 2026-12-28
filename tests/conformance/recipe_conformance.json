@@ -1,0 +1,328 @@
+{
+  "schema": "susi.recipe-conformance/v1",
+  "license": "Apache-2.0",
+  "description": "Shared valid and invalid starter recipe conformance fixtures validated identically by crates/susi-local (Rust) and susi-recipe-kit (JS).",
+  "valid": [
+    {
+      "name": "bare_daily_focus_pass",
+      "recipe": {
+        "schema": "susi.user-dsl/v1",
+        "id": "starter-daily-focus-habit-coach",
+        "kind": "wall",
+        "title": "Daily Focus & Habit Coach",
+        "summary": "Plans realistic daily deep-work blocks and scores daily completion.",
+        "domain": "Personal",
+        "allow_code_execution": false,
+        "reusable_bricks": ["item-goal-ledger", "memory-vault", "roi-value-ledger"],
+        "role": "Daily Focus & Habit Coach",
+        "meta_template": "Break the day into at most 4 focus blocks and score completion.",
+        "requires_approval": true,
+        "sample_inputs": {
+          "completed_blocks": 3,
+          "planned_blocks": 4,
+          "distraction_mins": 20
+        },
+        "formulas": [
+          {
+            "id": "focus_pct",
+            "label": "Focus Completion %",
+            "expr": "round2((completed_blocks / max(planned_blocks, 1)) * 100)"
+          },
+          {
+            "id": "distraction_ratio",
+            "label": "Distraction Minutes",
+            "expr": "abs(distraction_mins)"
+          }
+        ],
+        "rules": [
+          {
+            "id": "focus_target",
+            "label": "Focus >= 75%",
+            "metric": "focus_pct",
+            "op": "gte",
+            "threshold": 75,
+            "severity": "fail"
+          },
+          {
+            "id": "distraction_cap",
+            "label": "Distractions <= 45m",
+            "metric": "distraction_ratio",
+            "op": "lte",
+            "threshold": 45,
+            "severity": "warn"
+          }
+        ],
+        "child_walls": []
+      },
+      "expected_passed": true,
+      "expected_computed": {
+        "focus_pct": 75,
+        "distraction_ratio": 20
+      }
+    },
+    {
+      "name": "envelope_expense_cap_pass",
+      "recipe": {
+        "schema": "susi.marketplace-wall/v1",
+        "id": "starter-personal-monthly-expense-cap",
+        "slug": "personal-monthly-expense-cap",
+        "version": "1.0.0",
+        "tier": "official_free",
+        "category": "finance-starter",
+        "title": "Personal Monthly Expense Cap",
+        "summary": "Tracks household spending against a monthly cap.",
+        "domain": "Personal Finance",
+        "publisher_handle": "intellibitz",
+        "license": "Apache-2.0",
+        "manifest": {
+          "schema": "susi.user-dsl/v1",
+          "id": "starter-personal-monthly-expense-cap",
+          "kind": "wall",
+          "title": "Personal Monthly Expense Cap",
+          "summary": "Tracks household spending against a monthly cap.",
+          "domain": "Personal Finance",
+          "allow_code_execution": false,
+          "reusable_bricks": ["budget-ledger", "memory-vault", "gate-matrix"],
+          "sample_inputs": {
+            "spent": 820,
+            "cap": 1000
+          },
+          "formulas": [
+            {
+              "id": "used_pct",
+              "label": "Cap Used %",
+              "expr": "round2((spent / max(cap, 1)) * 100)"
+            },
+            {
+              "id": "headroom",
+              "label": "Remaining Budget",
+              "expr": "max(cap - spent, 0)"
+            }
+          ],
+          "rules": [
+            {
+              "id": "under_cap",
+              "label": "Spent <= 100% of cap",
+              "metric": "used_pct",
+              "op": "lte",
+              "threshold": 100,
+              "severity": "fail"
+            },
+            {
+              "id": "has_headroom",
+              "label": "Headroom > 0",
+              "metric": "headroom",
+              "op": "gt",
+              "threshold": 0,
+              "severity": "warn"
+            }
+          ],
+          "child_walls": []
+        }
+      },
+      "expected_passed": true,
+      "expected_computed": {
+        "used_pct": 82,
+        "headroom": 180
+      }
+    },
+    {
+      "name": "envelope_rule_threshold_fail_valid_schema",
+      "recipe": {
+        "schema": "susi.marketplace-wall/v1",
+        "id": "starter-savings-buffer-check",
+        "slug": "savings-buffer-check",
+        "version": "1.0.0",
+        "tier": "official_free",
+        "category": "finance-starter",
+        "title": "Savings Buffer Check",
+        "summary": "Checks emergency runway months against minimum goal.",
+        "domain": "Personal Finance",
+        "publisher_handle": "intellibitz",
+        "license": "Apache-2.0",
+        "manifest": {
+          "schema": "susi.user-dsl/v1",
+          "id": "starter-savings-buffer-check",
+          "kind": "wall",
+          "title": "Savings Buffer Check",
+          "allow_code_execution": false,
+          "reusable_bricks": ["budget-ledger", "gate-matrix"],
+          "sample_inputs": {
+            "savings": 4500,
+            "monthly_burn": 2000
+          },
+          "formulas": [
+            {
+              "id": "runway_months",
+              "label": "Runway Months",
+              "expr": "round2(savings / max(monthly_burn, 1))"
+            },
+            {
+              "id": "capped_score",
+              "label": "Capped Score",
+              "expr": "min(round(runway_months * 20), 100)"
+            }
+          ],
+          "rules": [
+            {
+              "id": "min_runway",
+              "label": "Runway >= 3 months",
+              "metric": "runway_months",
+              "op": "gte",
+              "threshold": 3,
+              "severity": "fail"
+            }
+          ],
+          "child_walls": []
+        }
+      },
+      "expected_passed": false,
+      "expected_computed": {
+        "runway_months": 2.25,
+        "capped_score": 45
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "bare_allow_code_execution_true",
+      "reason": "allow_code_execution must be false",
+      "recipe": {
+        "schema": "susi.user-dsl/v1",
+        "id": "starter-unsafe-exec",
+        "title": "Unsafe Exec",
+        "allow_code_execution": true,
+        "sample_inputs": { "a": 1 },
+        "formulas": [{ "id": "b", "label": "B", "expr": "a + 1" }],
+        "rules": [{ "id": "r1", "label": "R1", "metric": "b", "op": "gte", "threshold": 1 }]
+      }
+    },
+    {
+      "name": "envelope_allow_code_execution_true",
+      "reason": "envelope manifest allow_code_execution must be false",
+      "recipe": {
+        "schema": "susi.marketplace-wall/v1",
+        "id": "starter-unsafe-envelope",
+        "title": "Unsafe Envelope",
+        "license": "Apache-2.0",
+        "tier": "official_free",
+        "manifest": {
+          "schema": "susi.user-dsl/v1",
+          "id": "starter-unsafe-envelope",
+          "title": "Unsafe Envelope",
+          "allow_code_execution": true,
+          "sample_inputs": { "a": 1 },
+          "formulas": [],
+          "rules": []
+        }
+      }
+    },
+    {
+      "name": "unsupported_schema",
+      "reason": "unsupported schema version",
+      "recipe": {
+        "schema": "susi.unknown/v99",
+        "id": "starter-bad-schema",
+        "title": "Bad Schema",
+        "allow_code_execution": false,
+        "sample_inputs": { "a": 1 },
+        "formulas": [{ "id": "b", "label": "B", "expr": "a" }],
+        "rules": [{ "id": "r1", "label": "R1", "metric": "b", "op": "eq", "threshold": 1 }]
+      }
+    },
+    {
+      "name": "empty_id",
+      "reason": "recipe id cannot be empty",
+      "recipe": {
+        "schema": "susi.user-dsl/v1",
+        "id": "",
+        "title": "Missing ID",
+        "allow_code_execution": false,
+        "sample_inputs": { "a": 1 },
+        "formulas": [{ "id": "b", "label": "B", "expr": "a" }],
+        "rules": [{ "id": "r1", "label": "R1", "metric": "b", "op": "eq", "threshold": 1 }]
+      }
+    },
+    {
+      "name": "empty_title",
+      "reason": "recipe title cannot be empty",
+      "recipe": {
+        "schema": "susi.user-dsl/v1",
+        "id": "starter-missing-title",
+        "title": "",
+        "allow_code_execution": false,
+        "sample_inputs": { "a": 1 },
+        "formulas": [{ "id": "b", "label": "B", "expr": "a" }],
+        "rules": [{ "id": "r1", "label": "R1", "metric": "b", "op": "eq", "threshold": 1 }]
+      }
+    },
+    {
+      "name": "proto_pollution_sample_input",
+      "reason": "forbidden prototype pollution key in sample_inputs",
+      "recipe": {
+        "schema": "susi.user-dsl/v1",
+        "id": "starter-proto-bad",
+        "title": "Proto Bad",
+        "allow_code_execution": false,
+        "sample_inputs": { "__proto__": 1, "a": 2 },
+        "formulas": [{ "id": "b", "label": "B", "expr": "a" }],
+        "rules": [{ "id": "r1", "label": "R1", "metric": "b", "op": "eq", "threshold": 2 }]
+      }
+    },
+    {
+      "name": "duplicate_formula_id",
+      "reason": "duplicate formula id",
+      "recipe": {
+        "schema": "susi.user-dsl/v1",
+        "id": "starter-dup-formula",
+        "title": "Duplicate Formula",
+        "allow_code_execution": false,
+        "sample_inputs": { "a": 2 },
+        "formulas": [
+          { "id": "dup", "label": "First", "expr": "a + 1" },
+          { "id": "dup", "label": "Second", "expr": "a + 2" }
+        ],
+        "rules": [{ "id": "r1", "label": "R1", "metric": "dup", "op": "gte", "threshold": 1 }]
+      }
+    },
+    {
+      "name": "unsupported_rule_operator",
+      "reason": "unsupported rule operator",
+      "recipe": {
+        "schema": "susi.user-dsl/v1",
+        "id": "starter-bad-op",
+        "title": "Bad Operator",
+        "allow_code_execution": false,
+        "sample_inputs": { "a": 2 },
+        "formulas": [{ "id": "b", "label": "B", "expr": "a * 2" }],
+        "rules": [{ "id": "r1", "label": "R1", "metric": "b", "op": "regex", "threshold": 4 }]
+      }
+    },
+    {
+      "name": "unknown_rule_metric",
+      "reason": "rule references unknown metric",
+      "recipe": {
+        "schema": "susi.user-dsl/v1",
+        "id": "starter-unknown-metric",
+        "title": "Unknown Metric",
+        "allow_code_execution": false,
+        "sample_inputs": { "a": 2 },
+        "formulas": [{ "id": "b", "label": "B", "expr": "a * 2" }],
+        "rules": [{ "id": "r1", "label": "R1", "metric": "does_not_exist", "op": "lte", "threshold": 10 }]
+      }
+    },
+    {
+      "name": "disallowed_formula_function",
+      "reason": "non-allowlisted function call in formula",
+      "recipe": {
+        "schema": "susi.user-dsl/v1",
+        "id": "starter-bad-fn",
+        "title": "Disallowed Function",
+        "allow_code_execution": false,
+        "sample_inputs": { "a": 2 },
+        "formulas": [{ "id": "b", "label": "B", "expr": "eval(a)" }],
+        "rules": [{ "id": "r1", "label": "R1", "metric": "b", "op": "lte", "threshold": 10 }]
+      }
+    }
+  ]
+}
