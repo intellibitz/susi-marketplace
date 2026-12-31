@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Susi Marketplace Open Plugin & Skill Registry ($0, Apache-2.0): verified declarative Agent Skills and read-only MCP/A2A endpoints.",
-    "version": "3.18.68",
+    "version": "3.18.69",
     "homepage": "https://susi.thevar.cc/marketplace",
     "mcp_endpoint": "https://licence.thevar.cc/v1/market/mcp",
     "a2a_agent_card": "https://susi.thevar.cc/.well-known/agent-card.json"
@@ -15,7 +15,7 @@
     {
       "name": "susi-marketplace",
       "description": "Full Susi Marketplace verified Apache-2.0 free Agent Skills bundle and public zero-auth read-only Marketplace MCP server.",
-      "version": "3.18.68",
+      "version": "3.18.69",
       "source": "./",
       "category": "productivity",
       "license": "Apache-2.0",
