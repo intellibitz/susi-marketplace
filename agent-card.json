@@ -1,7 +1,7 @@
 {
   "name": "Susi Marketplace",
   "description": "Zero-auth read-only A2A agent for discovering, inspecting, and deterministically evaluating Apache-2.0 free Susi Buddy plugins (allow_code_execution: false).",
-  "version": "3.18.67",
+  "version": "3.18.68",
   "protocolVersion": "0.3.0",
   "preferredTransport": "JSONRPC",
   "url": "https://licence.thevar.cc/v1/market/a2a",
