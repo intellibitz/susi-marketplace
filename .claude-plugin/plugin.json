@@ -1,6 +1,6 @@
 {
   "name": "susi-marketplace",
-  "version": "3.18.65",
+  "version": "3.18.67",
   "description": "Susi Marketplace Open Plugin & Skill Registry (Apache-2.0): verified $0 declarative Agent Skills & zero-auth read-only Marketplace MCP server.",
   "author": {
     "name": "IntelliBitz",
